@@ -1,0 +1,745 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet data-dc-atomics>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/echarts@5.5.1/dist/echarts.min.js"></script>
+<style>
+body{margin:0;background:#0B0D14;font-family:'Sora',system-ui,sans-serif;color:#E8E8F0}
+@keyframes tick{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(124,58,237,.45)}70%{box-shadow:0 0 0 26px rgba(124,58,237,0)}100%{box-shadow:0 0 0 0 rgba(124,58,237,0)}}
+input::placeholder{color:#6B7089}
+::-webkit-scrollbar{width:10px;height:10px}::-webkit-scrollbar-thumb{background:#262A3D;border-radius:6px}::-webkit-scrollbar-track{background:transparent}
+</style>
+</helmet>
+
+<div style="display:flex;min-height:100vh">
+  <!-- ===== SIDEBAR ===== -->
+  <div style="flex:none;width:224px;background:#07080D;border-right:1px solid #1C1F2E;display:flex;flex-direction:column;position:sticky;top:0;height:100vh">
+    <div style="padding:22px 20px 16px">
+      <div style="font:800 16px 'Sora';color:#fff;letter-spacing:-.01em">SEMANTIX</div>
+      <div style="font:500 9.5px 'IBM Plex Mono',monospace;color:#7C3AED;letter-spacing:.14em;margin-top:3px">COCKPIT · INTEGRAÇÃO</div>
+      <div style="font:400 9px 'IBM Plex Mono',monospace;color:#6B7089;letter-spacing:.06em;margin-top:2px">ATOS SOUTH AMERICA · D-64/100</div>
+    </div>
+    <div style="display:flex;flex-direction:column;overflow-y:auto">
+      <sc-for list="{{ navItems }}" as="item" hint-placeholder-count="10">
+        <div onClick="{{ item.go }}" style="display:flex;flex-direction:column;gap:1px;padding:8px 20px;cursor:pointer;background:{{ item.bg }};border-left:2px solid {{ item.bc }}">
+          <span style="font:{{ item.fw }} 12px 'Sora';color:{{ item.color }}">{{ item.label }}</span>
+          <span style="font:400 8.5px 'Sora';color:#4B5063">{{ item.en }}</span>
+        </div>
+      </sc-for>
+    </div>
+    <div style="margin-top:auto;padding:14px 20px;border-top:1px solid #1C1F2E">
+      <div style="font:500 9px 'IBM Plex Mono',monospace;color:#6B7089;letter-spacing:.1em">AGENTE DE IA</div>
+      <div style="font:600 11.5px 'Sora';color:#C4B5FD;margin-top:3px">Strategy Partners</div>
+      <div style="display:flex;align-items:center;gap:6px;margin-top:4px"><span style="width:6px;height:6px;border-radius:50%;background:#34D399"></span><span style="font:400 10px 'Sora';color:#6B7089">Operacional · Deep search ativa</span></div>
+    </div>
+  </div>
+
+  <!-- ===== MAIN ===== -->
+  <div style="flex:1;min-width:0;display:flex;flex-direction:column">
+    <!-- ticker -->
+    <div style="background:#07080D;border-bottom:1px solid #1C1F2E;overflow:hidden;white-space:nowrap;height:34px;display:flex;align-items:center;flex:none">
+      <div style="flex:none;background:#7C3AED;color:#fff;font:600 10px 'IBM Plex Mono',monospace;padding:0 12px;height:34px;display:flex;align-items:center;letter-spacing:.08em;z-index:2">LIVE</div>
+      <div style="display:inline-flex;animation:tick 50s linear infinite">
+        <span style="font:500 11px 'IBM Plex Mono',monospace;color:#9CA3B8;padding-left:28px">RETENÇÃO-CHAVE 94,2% <span style="color:#34D399">▲ meta 92%</span> &nbsp;·&nbsp; NPS LEGADO 87 <span style="color:#34D399">▲ +3</span> &nbsp;·&nbsp; PIPELINE IA R$ 142M &nbsp;·&nbsp; STIX.F US$ 2,84 <span style="color:#34D399">+1,4%</span> &nbsp;·&nbsp; USD/BRL 5,21 &nbsp;·&nbsp; M-38 CONCLUÍDO NO PRAZO &nbsp;·&nbsp; <span style="color:#F59E0B">ATENÇÃO: RETENÇÃO ARGENTINA</span> &nbsp;·&nbsp; <span style="color:#F87171">ACCENTURE ANUNCIA HUB DE IA EM SP</span> &nbsp;·&nbsp; eNPS COMBINADO 61 &nbsp;·&nbsp; 3 PILOTOS DE IA EM ASSINATURA &nbsp;·&nbsp;</span>
+        <span style="font:500 11px 'IBM Plex Mono',monospace;color:#9CA3B8;padding-left:28px">RETENÇÃO-CHAVE 94,2% <span style="color:#34D399">▲ meta 92%</span> &nbsp;·&nbsp; NPS LEGADO 87 <span style="color:#34D399">▲ +3</span> &nbsp;·&nbsp; PIPELINE IA R$ 142M &nbsp;·&nbsp; STIX.F US$ 2,84 <span style="color:#34D399">+1,4%</span> &nbsp;·&nbsp; USD/BRL 5,21 &nbsp;·&nbsp; M-38 CONCLUÍDO NO PRAZO &nbsp;·&nbsp; <span style="color:#F59E0B">ATENÇÃO: RETENÇÃO ARGENTINA</span> &nbsp;·&nbsp; <span style="color:#F87171">ACCENTURE ANUNCIA HUB DE IA EM SP</span> &nbsp;·&nbsp; eNPS COMBINADO 61 &nbsp;·&nbsp; 3 PILOTOS DE IA EM ASSINATURA &nbsp;·&nbsp;</span>
+      </div>
+    </div>
+
+    <!-- header -->
+    <div style="display:flex;justify-content:space-between;align-items:flex-end;padding:20px 30px 14px;flex:none">
+      <div>
+        <div style="font:400 10.5px 'IBM Plex Mono',monospace;color:#6B7089;letter-spacing:.08em">QUI 03 JUL 2026 · DIA 64 DE 100 · OPERAÇÃO COMBINADA</div>
+        <div style="font:700 24px 'Sora';color:#fff;letter-spacing:-.02em;margin-top:3px">{{ pageTitle }} <span style="font:400 12.5px 'Sora';color:#6B7089">{{ pageEn }}</span></div>
+      </div>
+      <div style="display:flex;gap:24px;text-align:right">
+        <div><div style="font:400 10px 'Sora';color:#6B7089">Saúde da integração</div><div style="font:700 18px 'Sora';color:#34D399">Estável · 82</div></div>
+        <div><div style="font:400 10px 'Sora';color:#6B7089">Pontos em atenção</div><div style="font:700 18px 'Sora';color:#F59E0B">2</div></div>
+        <div><div style="font:400 10px 'Sora';color:#6B7089">Decisões pendentes</div><div style="font:700 18px 'Sora';color:#fff">3</div></div>
+      </div>
+    </div>
+
+    <!-- content -->
+    <div style="flex:1;padding:8px 30px 20px;display:flex;flex-direction:column;gap:16px">
+
+      <!-- ============ 1 · VISÃO GERAL ============ -->
+      <sc-if value="{{ p_ov }}" hint-placeholder-val="{{ true }}">
+        <div style="display:flex;flex-direction:column;gap:16px" data-screen-label="Visão Geral">
+          <div style="display:grid;grid-template-columns:300px 1fr 1fr;gap:16px">
+            <div style="background:#12141F;border:1px solid #262A3D;border-radius:12px;padding:20px;display:flex;flex-direction:column;align-items:center;gap:12px">
+              <div style="font:500 9.5px 'IBM Plex Mono',monospace;color:#6B7089;letter-spacing:.14em;align-self:flex-start">SAÚDE DA INTEGRAÇÃO</div>
+              <div style="width:158px;height:158px;border-radius:50%;background:radial-gradient(circle at 38% 32%,#8B5CF6,#4C1D95 70%);display:flex;flex-direction:column;align-items:center;justify-content:center;animation:pulse 3s ease-out infinite;margin-top:2px">
+                <div style="font:800 42px 'Sora';color:#fff;letter-spacing:-.03em">82</div>
+                <div style="font:500 9.5px 'IBM Plex Mono',monospace;color:#DDD6FE;letter-spacing:.1em">/ 100 · ▲ +2 SEM.</div>
+              </div>
+              <div style="display:flex;gap:14px">
+                <div style="display:flex;align-items:center;gap:6px"><span style="width:8px;height:8px;border-radius:50%;background:#34D399"></span><span style="font:400 10.5px 'Sora';color:#9CA3B8">4 estáveis</span></div>
+                <div style="display:flex;align-items:center;gap:6px"><span style="width:8px;height:8px;border-radius:50%;background:#F59E0B"></span><span style="font:400 10.5px 'Sora';color:#9CA3B8">2 em atenção</span></div>
+              </div>
+              <div style="width:100%;border-top:1px solid #262A3D;padding-top:10px;font:400 11px 'Sora';color:#9CA3B8;line-height:1.5">Índice composto: talentos, clientes, pipeline de IA, cultura, prazo e riscos. Recalculado a cada ciclo de dados.</div>
+            </div>
+            <div style="background:#12141F;border:1px solid #262A3D;border-radius:12px;padding:16px 18px">
+              <div style="font:600 13px 'Sora';color:#fff">Dimensões do organismo <span style="font:400 10px 'IBM Plex Mono',monospace;color:#6B7089">ATUAL VS META D-100</span></div>
+              <div id="ch-radar" style="width:100%;height:250px;margin-top:4px"></div>
+            </div>
+            <div style="background:#12141F;border:1px solid #262A3D;border-radius:12px;padding:16px 18px">
+              <div style="display:flex;justify-content:space-between"><div style="font:600 13px 'Sora';color:#fff">Índice de saúde — projeção 4 semanas</div><div style="font:400 10px 'IBM Plex Mono',monospace;color:#6B7089">IC 80%</div></div>
+              <div id="ch-fc" style="width:100%;height:250px;margin-top:4px"></div>
+            </div>
+          </div>
+          <div style="display:grid;grid-template-columns:repeat(6,1fr);gap:12px">
+            <sc-for list="{{ semaforos }}" as="s" hint-placeholder-count="6">
+              <div onClick="{{ s.go }}" style="background:#12141F;border:1px solid {{ s.border }};border-radius:10px;padding:13px 15px;cursor:pointer">
+                <div style="display:flex;align-items:center;gap:8px"><span style="width:9px;height:9px;border-radius:50%;background:{{ s.dot }}"></span><span style="font:500 10px 'Sora';color:#9CA3B8;letter-spacing:.04em">{{ s.label }}</span></div>
+                <div style="font:700 21px 'Sora';color:#fff;margin-top:7px">{{ s.valor }}</div>
+                <div style="font:400 10px 'Sora';color:#6B7089">{{ s.sub }}</div>
+              </div>
+            </sc-for>
+          </div>
+          <div style="display:grid;grid-template-columns:1.1fr 1.2fr;gap:16px">
+            <div style="background:#12141F;border:1px solid #262A3D;border-radius:12px;padding:16px 18px">
+              <div style="display:flex;justify-content:space-between"><div style="font:600 13px 'Sora';color:#fff">Retenção de talentos-chave — realizado e projeção</div><div style="font:400 10px 'IBM Plex Mono',monospace;color:#6B7089">FORECAST 90D · IC 80%</div></div>
+              <div id="ch-ret" style="width:100%;height:230px;margin-top:6px"></div>
+            </div>
+            <div style="background:#12141F;border:1px solid #3B2A66;border-radius:12px;padding:16px 18px;display:flex;flex-direction:column;gap:8px">
+              <div style="display:flex;justify-content:space-between;align-items:baseline"><div style="font:600 13px 'Sora';color:#C4B5FD">Leitura preditiva — o que os números escondem</div><div style="font:400 10px 'IBM Plex Mono',monospace;color:#6B7089">AGENTE SP · 30 DIAS</div></div>
+              <sc-for list="{{ preditivosOv }}" as="p" hint-placeholder-count="3">
+                <div style="display:flex;gap:12px;background:#0B0D14;border:1px solid #262A3D;border-radius:8px;padding:10px 12px">
+                  <span style="flex:none;font:700 13px 'IBM Plex Mono',monospace;color:{{ p.cor }};padding-top:1px">{{ p.prob }}</span>
+                  <span style="font:400 11.5px 'Sora';color:#C9CBDA;line-height:1.5">{{ p.texto }}</span>
+                </div>
+              </sc-for>
+            </div>
+          </div>
+        </div>
+      </sc-if>
+
+      <!-- ============ 2 · TALENTOS ============ -->
+      <sc-if value="{{ p_tal }}" hint-placeholder-val="{{ false }}">
+        <div style="display:flex;flex-direction:column;gap:16px" data-screen-label="Talentos">
+          <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:12px">
+            <div style="background:#12141F;border:1px solid #262A3D;border-radius:10px;padding:14px 16px"><div style="font:400 10.5px 'Sora';color:#9CA3B8">Retenção-chave</div><div style="font:700 26px 'Sora';color:#fff;margin-top:4px">94,2%</div><div style="font:500 10.5px 'Sora';color:#34D399">+2,2 p.p. vs meta 92%</div></div>
+            <div style="background:#12141F;border:1px solid #262A3D;border-radius:10px;padding:14px 16px"><div style="font:400 10.5px 'Sora';color:#9CA3B8">Saídas voluntárias D-64</div><div style="font:700 26px 'Sora';color:#fff;margin-top:4px">31<span style="font:500 14px 'Sora';color:#6B7089">/2.800</span></div><div style="font:500 10.5px 'Sora';color:#34D399">1,1% — abaixo do histórico M&amp;A</div></div>
+            <div style="background:#12141F;border:1px solid #F59E0B55;border-radius:10px;padding:14px 16px"><div style="font:400 10.5px 'Sora';color:#9CA3B8">Talentos-chave em risco</div><div style="font:700 26px 'Sora';color:#fff;margin-top:4px">7</div><div style="font:500 10.5px 'Sora';color:#F59E0B">5 na Argentina · 2 no Brasil</div></div>
+            <div style="background:#12141F;border:1px solid #262A3D;border-radius:10px;padding:14px 16px"><div style="font:400 10.5px 'Sora';color:#9CA3B8">eNPS combinado</div><div style="font:700 26px 'Sora';color:#fff;margin-top:4px">61</div><div style="font:500 10.5px 'Sora';color:#F59E0B">bimodal — ver leitura abaixo</div></div>
+          </div>
+          <div style="display:grid;grid-template-columns:1.2fr 1fr;gap:16px">
+            <div style="background:#12141F;border:1px solid #262A3D;border-radius:12px;padding:16px 18px">
+              <div style="font:600 13px 'Sora';color:#fff">Retenção por senioridade <span style="font:400 10px 'IBM Plex Mono',monospace;color:#6B7089">VS META 92%</span></div>
+              <div id="ch-sen" style="width:100%;height:220px;margin-top:6px"></div>
+            </div>
+            <div style="background:#12141F;border:1px solid #262A3D;border-radius:12px;padding:16px 18px">
+              <div style="font:600 13px 'Sora';color:#fff">eNPS — pulso mensal por origem</div>
+              <div id="ch-enps" style="width:100%;height:220px;margin-top:6px"></div>
+            </div>
+          </div>
+          <div style="display:grid;grid-template-columns:1.4fr 1fr;gap:16px">
+            <div style="background:#12141F;border:1px solid #262A3D;border-radius:12px;padding:16px 18px">
+              <div style="font:600 13px 'Sora';color:#fff;margin-bottom:10px">Talentos-chave em risco — ação individual</div>
+              <div style="display:grid;grid-template-columns:1.1fr .5fr .7fr 1.6fr .6fr;font:500 9.5px 'IBM Plex Mono',monospace;color:#6B7089;letter-spacing:.06em;padding:0 12px 8px;border-bottom:1px solid #262A3D">
+                <span>PROFISSIONAL</span><span>PAÍS</span><span>CRITICIDADE</span><span>AÇÃO DE RETENÇÃO</span><span>PRAZO</span>
+              </div>
+              <sc-for list="{{ talentosRisco }}" as="t" hint-placeholder-count="5">
+                <div style="display:grid;grid-template-columns:1.1fr .5fr .7fr 1.6fr .6fr;align-items:center;padding:10px 12px;border-bottom:1px solid #1C1F2E">
+                  <span style="font:600 12px 'Sora';color:#E8E8F0">{{ t.nome }}</span>
+                  <span style="font:500 11px 'IBM Plex Mono',monospace;color:#9CA3B8">{{ t.pais }}</span>
+                  <span style="font:600 11px 'Sora';color:{{ t.cor }}">{{ t.criticidade }}</span>
+                  <span style="font:400 11.5px 'Sora';color:#C9CBDA">{{ t.acao }}</span>
+                  <span style="font:500 11px 'IBM Plex Mono',monospace;color:#9CA3B8">{{ t.prazo }}</span>
+                </div>
+              </sc-for>
+            </div>
+            <div style="background:#12141F;border:1px solid #3B2A66;border-radius:12px;padding:16px 18px;display:flex;flex-direction:column;gap:8px">
+              <div style="font:600 13px 'Sora';color:#C4B5FD">Leitura preditiva — talentos</div>
+              <sc-for list="{{ preditivosTal }}" as="p" hint-placeholder-count="3">
+                <div style="background:#0B0D14;border:1px solid #262A3D;border-radius:8px;padding:10px 12px;font:400 11.5px 'Sora';color:#C9CBDA;line-height:1.5"><span style="font:700 11px 'IBM Plex Mono',monospace;color:{{ p.cor }}">{{ p.prob }}</span> &nbsp;{{ p.texto }}</div>
+              </sc-for>
+            </div>
+          </div>
+        </div>
+      </sc-if>
+
+      <!-- ============ 3 · CLIENTES ============ -->
+      <sc-if value="{{ p_cli }}" hint-placeholder-val="{{ false }}">
+        <div style="display:flex;flex-direction:column;gap:16px" data-screen-label="Clientes">
+          <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:12px">
+            <div style="background:#12141F;border:1px solid #262A3D;border-radius:10px;padding:14px 16px"><div style="font:400 10.5px 'Sora';color:#9CA3B8">NPS base legada</div><div style="font:700 26px 'Sora';color:#fff;margin-top:4px">87</div><div style="font:500 10.5px 'Sora';color:#34D399">+3 vs baseline abril</div></div>
+            <div style="background:#12141F;border:1px solid #262A3D;border-radius:10px;padding:14px 16px"><div style="font:400 10.5px 'Sora';color:#9CA3B8">Contratos renovados</div><div style="font:700 26px 'Sora';color:#fff;margin-top:4px">96%</div><div style="font:500 10.5px 'Sora';color:#F59E0B">22/23 — com trava pré-closing</div></div>
+            <div style="background:#12141F;border:1px solid #262A3D;border-radius:10px;padding:14px 16px"><div style="font:400 10.5px 'Sora';color:#9CA3B8">Churn de receita</div><div style="font:700 26px 'Sora';color:#fff;margin-top:4px">0,8%</div><div style="font:500 10.5px 'Sora';color:#34D399">dentro da banda esperada</div></div>
+            <div style="background:#12141F;border:1px solid #F59E0B55;border-radius:10px;padding:14px 16px"><div style="font:400 10.5px 'Sora';color:#9CA3B8">Contas em atenção</div><div style="font:700 26px 'Sora';color:#fff;margin-top:4px">3</div><div style="font:500 10.5px 'Sora';color:#F59E0B">2 telecom · 1 utilities</div></div>
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px">
+            <div style="background:#12141F;border:1px solid #262A3D;border-radius:12px;padding:16px 18px">
+              <div style="font:600 13px 'Sora';color:#fff">NPS legado — mensal desde o closing</div>
+              <div id="ch-nps" style="width:100%;height:210px;margin-top:6px"></div>
+            </div>
+            <div style="background:#12141F;border:1px solid #262A3D;border-radius:12px;padding:16px 18px">
+              <div style="font:600 13px 'Sora';color:#fff">ARR legado por setor <span style="font:400 10px 'IBM Plex Mono',monospace;color:#6B7089">R$ M · % COM VENCIMENTO Q4 SEM TRAVA</span></div>
+              <div id="ch-arr" style="width:100%;height:210px;margin-top:6px"></div>
+            </div>
+          </div>
+          <div style="display:grid;grid-template-columns:1.4fr 1fr;gap:16px">
+            <div style="background:#12141F;border:1px solid #262A3D;border-radius:12px;padding:16px 18px">
+              <div style="font:600 13px 'Sora';color:#fff;margin-bottom:10px">Contas em atenção — plano de blindagem</div>
+              <div style="display:grid;grid-template-columns:1fr .6fr .6fr 1.7fr .6fr;font:500 9.5px 'IBM Plex Mono',monospace;color:#6B7089;letter-spacing:.06em;padding:0 12px 8px;border-bottom:1px solid #262A3D">
+                <span>CONTA</span><span>SETOR</span><span>ARR</span><span>SITUAÇÃO</span><span>EXEC. RESP.</span>
+              </div>
+              <sc-for list="{{ contasAtencao }}" as="c" hint-placeholder-count="3">
+                <div style="display:grid;grid-template-columns:1fr .6fr .6fr 1.7fr .6fr;align-items:center;padding:10px 12px;border-bottom:1px solid #1C1F2E">
+                  <span style="font:600 12px 'Sora';color:#E8E8F0">{{ c.conta }}</span>
+                  <span style="font:500 11px 'IBM Plex Mono',monospace;color:#9CA3B8">{{ c.setor }}</span>
+                  <span style="font:500 11px 'IBM Plex Mono',monospace;color:#9CA3B8">{{ c.arr }}</span>
+                  <span style="font:400 11.5px 'Sora';color:#C9CBDA">{{ c.situacao }}</span>
+                  <span style="font:500 11px 'IBM Plex Mono',monospace;color:#9CA3B8">{{ c.resp }}</span>
+                </div>
+              </sc-for>
+            </div>
+            <div style="background:#12141F;border:1px solid #3B2A66;border-radius:12px;padding:16px 18px;display:flex;flex-direction:column;gap:8px">
+              <div style="font:600 13px 'Sora';color:#C4B5FD">Leitura preditiva — clientes</div>
+              <sc-for list="{{ preditivosCli }}" as="p" hint-placeholder-count="3">
+                <div style="background:#0B0D14;border:1px solid #262A3D;border-radius:8px;padding:10px 12px;font:400 11.5px 'Sora';color:#C9CBDA;line-height:1.5"><span style="font:700 11px 'IBM Plex Mono',monospace;color:{{ p.cor }}">{{ p.prob }}</span> &nbsp;{{ p.texto }}</div>
+              </sc-for>
+            </div>
+          </div>
+        </div>
+      </sc-if>
+
+      <!-- ============ 4 · PIPELINE IA ============ -->
+      <sc-if value="{{ p_ia }}" hint-placeholder-val="{{ false }}">
+        <div style="display:flex;flex-direction:column;gap:16px" data-screen-label="Pipeline IA">
+          <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:12px">
+            <div style="background:#12141F;border:1px solid #262A3D;border-radius:10px;padding:14px 16px"><div style="font:400 10.5px 'Sora';color:#9CA3B8">Pipeline total de IA</div><div style="font:700 26px 'Sora';color:#fff;margin-top:4px">R$ 142M</div><div style="font:500 10.5px 'Sora';color:#34D399">+R$ 38M no trimestre</div></div>
+            <div style="background:#12141F;border:1px solid #F59E0B55;border-radius:10px;padding:14px 16px"><div style="font:400 10.5px 'Sora';color:#9CA3B8">Conversão proposta→piloto</div><div style="font:700 26px 'Sora';color:#fff;margin-top:4px">50%</div><div style="font:500 10.5px 'Sora';color:#F59E0B">plano: 62% — gargalo</div></div>
+            <div style="background:#12141F;border:1px solid #262A3D;border-radius:10px;padding:14px 16px"><div style="font:400 10.5px 'Sora';color:#9CA3B8">Base legada com IA ativa</div><div style="font:700 26px 'Sora';color:#fff;margin-top:4px">18%</div><div style="font:500 10.5px 'Sora';color:#F59E0B">plano D-64: 22%</div></div>
+            <div style="background:#12141F;border:1px solid #262A3D;border-radius:10px;padding:14px 16px"><div style="font:400 10.5px 'Sora';color:#9CA3B8">Receita incremental de IA</div><div style="font:700 26px 'Sora';color:#fff;margin-top:4px">R$ 11,4M</div><div style="font:500 10.5px 'Sora';color:#34D399">ARR contratado pós-closing</div></div>
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1.2fr;gap:16px">
+            <div style="background:#12141F;border:1px solid #262A3D;border-radius:12px;padding:16px 18px">
+              <div style="font:600 13px 'Sora';color:#fff">Funil de IA por estágio <span style="font:400 10px 'IBM Plex Mono',monospace;color:#6B7089">R$ M</span></div>
+              <div id="ch-pipe" style="width:100%;height:220px;margin-top:6px"></div>
+            </div>
+            <div style="background:#12141F;border:1px solid #262A3D;border-radius:12px;padding:16px 18px">
+              <div style="font:600 13px 'Sora';color:#fff">Pipeline por setor — propensão × maturidade de dados</div>
+              <div id="ch-setor" style="width:100%;height:220px;margin-top:6px"></div>
+            </div>
+          </div>
+          <div style="display:grid;grid-template-columns:1.4fr 1fr;gap:16px">
+            <div style="background:#12141F;border:1px solid #262A3D;border-radius:12px;padding:16px 18px">
+              <div style="font:600 13px 'Sora';color:#fff;margin-bottom:10px">Top oportunidades — quick wins de referência</div>
+              <div style="display:grid;grid-template-columns:1fr .7fr .5fr 1.5fr .5fr;font:500 9.5px 'IBM Plex Mono',monospace;color:#6B7089;letter-spacing:.06em;padding:0 12px 8px;border-bottom:1px solid #262A3D">
+                <span>CLIENTE</span><span>SOLUÇÃO</span><span>VALOR</span><span>ESTÁGIO / PRÓXIMO PASSO</span><span>FECH. EST.</span>
+              </div>
+              <sc-for list="{{ oportunidades }}" as="o" hint-placeholder-count="5">
+                <div style="display:grid;grid-template-columns:1fr .7fr .5fr 1.5fr .5fr;align-items:center;padding:10px 12px;border-bottom:1px solid #1C1F2E">
+                  <span style="font:600 12px 'Sora';color:#E8E8F0">{{ o.cliente }}</span>
+                  <span style="font:400 11px 'Sora';color:#9CA3B8">{{ o.solucao }}</span>
+                  <span style="font:500 11px 'IBM Plex Mono',monospace;color:#C4B5FD">{{ o.valor }}</span>
+                  <span style="font:400 11.5px 'Sora';color:#C9CBDA">{{ o.estagio }}</span>
+                  <span style="font:500 11px 'IBM Plex Mono',monospace;color:#9CA3B8">{{ o.fech }}</span>
+                </div>
+              </sc-for>
+            </div>
+            <div style="background:#12141F;border:1px solid #3B2A66;border-radius:12px;padding:16px 18px;display:flex;flex-direction:column;gap:8px">
+              <div style="font:600 13px 'Sora';color:#C4B5FD">Leitura preditiva — pipeline</div>
+              <sc-for list="{{ preditivosIa }}" as="p" hint-placeholder-count="3">
+                <div style="background:#0B0D14;border:1px solid #262A3D;border-radius:8px;padding:10px 12px;font:400 11.5px 'Sora';color:#C9CBDA;line-height:1.5"><span style="font:700 11px 'IBM Plex Mono',monospace;color:{{ p.cor }}">{{ p.prob }}</span> &nbsp;{{ p.texto }}</div>
+              </sc-for>
+            </div>
+          </div>
+        </div>
+      </sc-if>
+
+      <!-- ============ 5 · 100 DIAS ============ -->
+      <sc-if value="{{ p_100 }}" hint-placeholder-val="{{ false }}">
+        <div style="display:flex;flex-direction:column;gap:16px" data-screen-label="Plano 100 Dias">
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px">
+            <div style="background:#12141F;border:1px solid #262A3D;border-radius:12px;padding:16px 18px">
+              <div style="font:600 13px 'Sora';color:#fff">Burn-up de milestones — plano vs realizado</div>
+              <div id="ch-burn" style="width:100%;height:230px;margin-top:6px"></div>
+            </div>
+            <div style="background:#12141F;border:1px solid #262A3D;border-radius:12px;padding:16px 18px">
+              <div style="font:600 13px 'Sora';color:#fff">Status por trilha de integração</div>
+              <div id="ch-trilha" style="width:100%;height:230px;margin-top:6px"></div>
+            </div>
+          </div>
+          <div style="background:#12141F;border:1px solid #262A3D;border-radius:12px;padding:16px 18px">
+            <div style="font:600 13px 'Sora';color:#fff;margin-bottom:10px">Milestones críticos — próximos 30 dias</div>
+            <div style="display:grid;grid-template-columns:.5fr 1.6fr .8fr .6fr 1.2fr;font:500 9.5px 'IBM Plex Mono',monospace;color:#6B7089;letter-spacing:.06em;padding:0 12px 8px;border-bottom:1px solid #262A3D">
+              <span>ID</span><span>MILESTONE</span><span>TRILHA</span><span>PRAZO</span><span>STATUS / DEPENDÊNCIA</span>
+            </div>
+            <sc-for list="{{ milestones }}" as="m" hint-placeholder-count="6">
+              <div style="display:grid;grid-template-columns:.5fr 1.6fr .8fr .6fr 1.2fr;align-items:center;padding:10px 12px;border-bottom:1px solid #1C1F2E">
+                <span style="font:600 11px 'IBM Plex Mono',monospace;color:#C4B5FD">{{ m.id }}</span>
+                <span style="font:600 12px 'Sora';color:#E8E8F0">{{ m.nome }}</span>
+                <span style="font:400 11px 'Sora';color:#9CA3B8">{{ m.trilha }}</span>
+                <span style="font:500 11px 'IBM Plex Mono',monospace;color:#9CA3B8">{{ m.prazo }}</span>
+                <span style="font:500 11.5px 'Sora';color:{{ m.cor }}">{{ m.status }}</span>
+              </div>
+            </sc-for>
+          </div>
+        </div>
+      </sc-if>
+
+      <!-- ============ 6 · RISCOS ============ -->
+      <sc-if value="{{ p_rk }}" hint-placeholder-val="{{ false }}">
+        <div style="display:flex;flex-direction:column;gap:16px" data-screen-label="Riscos">
+          <div style="display:grid;grid-template-columns:1fr 1.5fr;gap:16px">
+            <div style="background:#12141F;border:1px solid #262A3D;border-radius:12px;padding:16px 18px">
+              <div style="font:600 13px 'Sora';color:#fff">Matriz probabilidade × impacto</div>
+              <div id="ch-matriz" style="width:100%;height:260px;margin-top:6px"></div>
+            </div>
+            <div style="background:#12141F;border:1px solid #262A3D;border-radius:12px;padding:16px 18px">
+              <div style="font:600 13px 'Sora';color:#fff;margin-bottom:10px">Top 5 riscos de integração — owner e mitigação</div>
+              <div style="display:grid;grid-template-columns:.4fr 1.5fr .6fr .6fr 1.6fr;font:500 9.5px 'IBM Plex Mono',monospace;color:#6B7089;letter-spacing:.06em;padding:0 12px 8px;border-bottom:1px solid #262A3D">
+                <span>#</span><span>RISCO</span><span>OWNER</span><span>STATUS</span><span>MITIGAÇÃO EM CURSO</span>
+              </div>
+              <sc-for list="{{ riscos }}" as="r" hint-placeholder-count="5">
+                <div style="display:grid;grid-template-columns:.4fr 1.5fr .6fr .6fr 1.6fr;align-items:center;padding:10px 12px;border-bottom:1px solid #1C1F2E">
+                  <span style="font:700 12px 'IBM Plex Mono',monospace;color:{{ r.cor }}">R{{ r.n }}</span>
+                  <span style="font:600 12px 'Sora';color:#E8E8F0">{{ r.nome }}</span>
+                  <span style="font:500 11px 'IBM Plex Mono',monospace;color:#9CA3B8">{{ r.owner }}</span>
+                  <span style="font:600 11px 'Sora';color:{{ r.cor }}">{{ r.status }}</span>
+                  <span style="font:400 11.5px 'Sora';color:#C9CBDA">{{ r.mitigacao }}</span>
+                </div>
+              </sc-for>
+            </div>
+          </div>
+          <div style="background:#12141F;border:1px solid #3B2A66;border-radius:12px;padding:16px 18px;display:flex;flex-direction:column;gap:8px">
+            <div style="font:600 13px 'Sora';color:#C4B5FD">Leitura preditiva — riscos de segunda ordem (o que ainda não está na matriz)</div>
+            <sc-for list="{{ preditivosRk }}" as="p" hint-placeholder-count="3">
+              <div style="background:#0B0D14;border:1px solid #262A3D;border-radius:8px;padding:10px 12px;font:400 11.5px 'Sora';color:#C9CBDA;line-height:1.5"><span style="font:700 11px 'IBM Plex Mono',monospace;color:{{ p.cor }}">{{ p.prob }}</span> &nbsp;{{ p.texto }}</div>
+            </sc-for>
+          </div>
+        </div>
+      </sc-if>
+
+      <!-- ============ 7 · PAÍSES ============ -->
+      <sc-if value="{{ p_geo }}" hint-placeholder-val="{{ false }}">
+        <div style="display:flex;flex-direction:column;gap:16px" data-screen-label="Visão por País">
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px">
+            <div style="background:#12141F;border:1px solid #262A3D;border-radius:12px;padding:16px 18px">
+              <div style="font:600 13px 'Sora';color:#fff">Receita por país <span style="font:400 10px 'IBM Plex Mono',monospace;color:#6B7089">% OPERAÇÃO COMBINADA</span></div>
+              <div id="ch-pais" style="width:100%;height:220px;margin-top:6px"></div>
+            </div>
+            <div style="background:#12141F;border:1px solid #262A3D;border-radius:12px;padding:16px 18px">
+              <div style="font:600 13px 'Sora';color:#fff">Saúde por país — retenção × NPS × pipeline</div>
+              <div id="ch-geo" style="width:100%;height:220px;margin-top:6px"></div>
+            </div>
+          </div>
+          <div style="background:#12141F;border:1px solid #262A3D;border-radius:12px;padding:16px 18px">
+            <div style="font:600 13px 'Sora';color:#fff;margin-bottom:10px">Painel por país</div>
+            <div style="display:grid;grid-template-columns:.8fr .7fr .7fr .6fr .8fr 1.6fr;font:500 9.5px 'IBM Plex Mono',monospace;color:#6B7089;letter-spacing:.06em;padding:0 12px 8px;border-bottom:1px solid #262A3D">
+              <span>PAÍS</span><span>RECEITA</span><span>RETENÇÃO</span><span>NPS</span><span>PIPELINE IA</span><span>LEITURA</span>
+            </div>
+            <sc-for list="{{ paises }}" as="pa" hint-placeholder-count="6">
+              <div style="display:grid;grid-template-columns:.8fr .7fr .7fr .6fr .8fr 1.6fr;align-items:center;padding:10px 12px;border-bottom:1px solid #1C1F2E">
+                <span style="font:600 12px 'Sora';color:#E8E8F0">{{ pa.pais }}</span>
+                <span style="font:500 11px 'IBM Plex Mono',monospace;color:#9CA3B8">{{ pa.receita }}</span>
+                <span style="font:500 11px 'IBM Plex Mono',monospace;color:{{ pa.corRet }}">{{ pa.retencao }}</span>
+                <span style="font:500 11px 'IBM Plex Mono',monospace;color:#9CA3B8">{{ pa.nps }}</span>
+                <span style="font:500 11px 'IBM Plex Mono',monospace;color:#C4B5FD">{{ pa.pipeline }}</span>
+                <span style="font:400 11.5px 'Sora';color:#C9CBDA">{{ pa.leitura }}</span>
+              </div>
+            </sc-for>
+          </div>
+        </div>
+      </sc-if>
+
+      <!-- ============ 8 · NARRATIVA ============ -->
+      <sc-if value="{{ p_nx }}" hint-placeholder-val="{{ false }}">
+        <div style="display:flex;flex-direction:column;gap:16px" data-screen-label="Narrativa Externa">
+          <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:12px">
+            <div style="background:#12141F;border:1px solid #262A3D;border-radius:10px;padding:14px 16px"><div style="font:400 10.5px 'Sora';color:#9CA3B8">Share of voice — IA LatAm</div><div style="font:700 26px 'Sora';color:#fff;margin-top:4px">14%</div><div style="font:500 10.5px 'Sora';color:#34D399">+5 p.p. desde o anúncio</div></div>
+            <div style="background:#12141F;border:1px solid #262A3D;border-radius:10px;padding:14px 16px"><div style="font:400 10.5px 'Sora';color:#9CA3B8">Menções positivas / neutras</div><div style="font:700 26px 'Sora';color:#fff;margin-top:4px">91%</div><div style="font:500 10.5px 'Sora';color:#34D399">tom dominante: execução</div></div>
+            <div style="background:#12141F;border:1px solid #262A3D;border-radius:10px;padding:14px 16px"><div style="font:400 10.5px 'Sora';color:#9CA3B8">STIX.F — 30 dias</div><div style="font:700 26px 'Sora';color:#fff;margin-top:4px">+9,2%</div><div style="font:500 10.5px 'Sora';color:#34D399">US$ 2,84 · vol. médio +18%</div></div>
+            <div style="background:#12141F;border:1px solid #262A3D;border-radius:10px;padding:14px 16px"><div style="font:400 10.5px 'Sora';color:#9CA3B8">Compromissos públicos CEO</div><div style="font:700 26px 'Sora';color:#fff;margin-top:4px">4</div><div style="font:500 10.5px 'Sora';color:#9CA3B8">próximos 30 dias</div></div>
+          </div>
+          <div style="display:grid;grid-template-columns:1.2fr 1fr;gap:16px">
+            <div style="background:#12141F;border:1px solid #262A3D;border-radius:12px;padding:16px 18px">
+              <div style="font:600 13px 'Sora';color:#fff">Share of voice — Semantix vs concorrentes <span style="font:400 10px 'IBM Plex Mono',monospace;color:#6B7089">IA ENTERPRISE LATAM</span></div>
+              <div id="ch-sov" style="width:100%;height:220px;margin-top:6px"></div>
+            </div>
+            <div style="background:#12141F;border:1px solid #262A3D;border-radius:12px;padding:16px 18px">
+              <div style="font:600 13px 'Sora';color:#fff;margin-bottom:10px">Agenda pública e movimentos de mercado</div>
+              <sc-for list="{{ agenda }}" as="a" hint-placeholder-count="4">
+                <div style="display:flex;gap:12px;padding:9px 0;border-bottom:1px solid #1C1F2E">
+                  <span style="flex:none;font:500 10px 'IBM Plex Mono',monospace;color:#C4B5FD;width:52px;padding-top:2px">{{ a.data }}</span>
+                  <div><div style="font:600 12px 'Sora';color:#E8E8F0">{{ a.titulo }}</div><div style="font:400 11px 'Sora';color:#9CA3B8;margin-top:1px">{{ a.detalhe }}</div></div>
+                </div>
+              </sc-for>
+            </div>
+          </div>
+        </div>
+      </sc-if>
+
+      <!-- ============ 9 · SINAIS FRACOS ============ -->
+      <sc-if value="{{ p_sf }}" hint-placeholder-val="{{ false }}">
+        <div style="display:flex;flex-direction:column;gap:16px" data-screen-label="Sinais Fracos">
+          <div style="display:flex;align-items:center;gap:12px;background:#12141F;border:1px solid #262A3D;border-radius:10px;padding:12px 16px">
+            <input id="sfInput" value="{{ sfDraft }}" onChange="{{ onSfDraft }}" onKeyDown="{{ onSfKey }}" style="flex:1;background:transparent;border:none;outline:none;font:400 13px 'Sora';color:#E8E8F0" placeholder="Registrar sinal de campo — conversa com cliente, clima de time, movimento de concorrente…" />
+            <div onClick="{{ addSinal }}" style="flex:none;background:#7C3AED;color:#fff;border-radius:6px;padding:8px 18px;font:600 12px 'Sora';cursor:pointer">Registrar</div>
+          </div>
+          <div style="background:#12141F;border:1px solid #262A3D;border-radius:12px;padding:16px 18px">
+            <div style="font:600 13px 'Sora';color:#fff;margin-bottom:10px">Sinais registrados — classificados pelo Agente SP</div>
+            <sc-for list="{{ sinais }}" as="s" hint-placeholder-count="4">
+              <div style="display:flex;gap:14px;padding:11px 0;border-bottom:1px solid #1C1F2E">
+                <span style="flex:none;font:500 10px 'IBM Plex Mono',monospace;color:#6B7089;width:52px;padding-top:2px">{{ s.data }}</span>
+                <span style="flex:none;font:600 10px 'IBM Plex Mono',monospace;color:{{ s.cor }};width:88px;padding-top:2px">{{ s.tag }}</span>
+                <div style="min-width:0">
+                  <div style="font:400 12.5px 'Sora';color:#E8E8F0;line-height:1.5">{{ s.texto }}</div>
+                  <div style="font:400 11px 'Sora';color:#8B7BB8;margin-top:3px;line-height:1.5">{{ s.analise }}</div>
+                </div>
+              </div>
+            </sc-for>
+          </div>
+        </div>
+      </sc-if>
+
+      <!-- ============ 10 · DOCUMENTOS ============ -->
+      <sc-if value="{{ p_doc }}" hint-placeholder-val="{{ false }}">
+        <div style="display:flex;flex-direction:column;gap:16px" data-screen-label="Documentos">
+          <div style="background:#12141F;border:1px solid #262A3D;border-radius:12px;padding:16px 18px">
+            <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:4px">
+              <div style="font:600 13px 'Sora';color:#fff">Índice de documentos — carga de dados reais</div>
+              <div style="font:400 10px 'IBM Plex Mono',monospace;color:#6B7089">{{ docStats }}</div>
+            </div>
+            <div style="font:400 11.5px 'Sora';color:#9CA3B8;margin-bottom:12px;line-height:1.5">Cada documento carregado substitui dados simulados pelos reais nos módulos indicados. Prioridade definida pelo impacto na qualidade das análises preditivas.</div>
+            <div style="display:grid;grid-template-columns:.4fr 1.5fr .9fr 1fr .6fr .6fr;font:500 9.5px 'IBM Plex Mono',monospace;color:#6B7089;letter-spacing:.06em;padding:0 12px 8px;border-bottom:1px solid #262A3D">
+              <span>PRIOR.</span><span>DOCUMENTO</span><span>FONTE TÍPICA</span><span>ALIMENTA</span><span>STATUS</span><span></span>
+            </div>
+            <sc-for list="{{ documentos }}" as="d" hint-placeholder-count="12">
+              <div style="display:grid;grid-template-columns:.4fr 1.5fr .9fr 1fr .6fr .6fr;align-items:center;padding:10px 12px;border-bottom:1px solid #1C1F2E">
+                <span style="font:700 11px 'IBM Plex Mono',monospace;color:{{ d.corP }}">{{ d.prior }}</span>
+                <div><div style="font:600 12px 'Sora';color:#E8E8F0">{{ d.nome }}</div><div style="font:400 10.5px 'Sora';color:#6B7089;margin-top:1px">{{ d.desc }}</div></div>
+                <span style="font:400 11px 'Sora';color:#9CA3B8">{{ d.fonte }}</span>
+                <span style="font:400 11px 'Sora';color:#C4B5FD">{{ d.alimenta }}</span>
+                <span style="font:600 10.5px 'IBM Plex Mono',monospace;color:{{ d.corS }}">{{ d.status }}</span>
+                <div onClick="{{ d.upload }}" style="justify-self:end;background:{{ d.btnBg }};color:{{ d.btnFg }};border:1px solid #3B2A66;border-radius:6px;padding:6px 14px;font:600 11px 'Sora';cursor:pointer">{{ d.btnLabel }}</div>
+              </div>
+            </sc-for>
+          </div>
+        </div>
+      </sc-if>
+
+    </div>
+
+    <!-- ===== ORÁCULO (todas as páginas) ===== -->
+    <div style="position:sticky;bottom:0;padding:14px 30px 18px;background:linear-gradient(180deg,rgba(11,13,20,0),#0B0D14 35%);flex:none">
+      <sc-if value="{{ oracleOpen }}" hint-placeholder-val="{{ false }}">
+        <div style="background:#12141F;border:1px solid #3B2A66;border-bottom:none;border-radius:10px 10px 0 0;padding:16px 18px;max-height:300px;overflow-y:auto">
+          <div style="display:flex;justify-content:space-between;align-items:baseline">
+            <div style="font:500 10px 'IBM Plex Mono',monospace;color:#C4B5FD;letter-spacing:.12em">AGENTE STRATEGY PARTNERS · SÍNTESE</div>
+            <div onClick="{{ closeOracle }}" style="font:600 11px 'Sora';color:#6B7089;cursor:pointer">Fechar ✕</div>
+          </div>
+          <div style="font:400 12.5px 'Sora';color:#D5D2E2;line-height:1.65;margin-top:10px;white-space:pre-line">{{ oracleText }}</div>
+          <div style="font:400 10px 'IBM Plex Mono',monospace;color:#6B7089;margin-top:10px">{{ oracleFontes }}</div>
+        </div>
+      </sc-if>
+      <div style="display:flex;align-items:center;gap:12px;background:linear-gradient(90deg,#171226,#12141F);border:1px solid #3B2A66;border-radius:10px;padding:11px 16px;box-shadow:0 -8px 30px rgba(0,0,0,.4)">
+        <div style="flex:none;width:34px;height:34px;border-radius:8px;background:#7C3AED;display:flex;align-items:center;justify-content:center;font:700 13px 'IBM Plex Mono',monospace;color:#fff">SP</div>
+        <input value="{{ oracleDraft }}" onChange="{{ onOracleDraft }}" onKeyDown="{{ onOracleKey }}" style="flex:1;background:transparent;border:none;outline:none;font:400 13px 'Sora';color:#E8E8F0" placeholder="Consultar o Agente de IA Strategy Partners — dados internos, projeções e fontes externas" />
+        <div style="flex:none;font:400 10px 'IBM Plex Mono',monospace;color:#6B7089">DEEP SEARCH {{ oracleStatus }}</div>
+        <div onClick="{{ askOracle }}" style="flex:none;background:#7C3AED;color:#fff;border-radius:6px;padding:8px 18px;font:600 12px 'Sora';cursor:pointer">Consultar</div>
+      </div>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  state = { page: 'ov', oracleDraft: '', oracleOpen: false, oracleText: '', oracleFontes: '', oracleStatus: 'ATIVA', sfDraft: '', sinaisExtra: [], docsUp: {} };
+
+  componentDidMount() { this.renderCharts(); }
+  componentDidUpdate(pp, ps) { if (ps.page !== this.state.page) this.renderCharts(); }
+  componentWillUnmount() { clearTimeout(this.t); this.disposeCharts(); }
+  disposeCharts() { (this.charts || []).forEach(c => c.dispose()); this.charts = []; }
+
+  renderCharts() {
+    clearTimeout(this.t);
+    if (!window.echarts) { this.t = setTimeout(() => this.renderCharts(), 200); return; }
+    this.disposeCharts();
+    const E = window.echarts, self = this;
+    const mk = (id, opt) => { const el = document.getElementById(id); if (!el) return; const c = E.init(el, null, { renderer: 'svg' }); c.setOption(opt); self.charts.push(c); };
+    const ax = { line: '#262A3D', split: '#1C1F2E', lbl: '#6B7089' };
+    const catAx = (data, extra) => Object.assign({ type: 'category', data, axisLine: { lineStyle: { color: ax.line } }, axisLabel: { color: ax.lbl, fontSize: 10, fontFamily: 'IBM Plex Mono' } }, extra || {});
+    const valAx = (extra) => Object.assign({ type: 'value', splitLine: { lineStyle: { color: ax.split } }, axisLabel: { color: ax.lbl, fontSize: 10, fontFamily: 'IBM Plex Mono' } }, extra || {});
+    const p = this.state.page;
+
+    if (p === 'ov') {
+      mk('ch-radar', { radar: { indicator: [{ name: 'Talentos', max: 100 }, { name: 'Clientes', max: 100 }, { name: 'Pipeline IA', max: 100 }, { name: 'Cultura', max: 100 }, { name: 'Prazo', max: 100 }, { name: 'Riscos', max: 100 }], radius: 84, splitNumber: 4, axisName: { color: '#9CA3B8', fontSize: 10, fontFamily: 'Sora' }, splitLine: { lineStyle: { color: 'rgba(255,255,255,.08)' } }, splitArea: { show: false }, axisLine: { lineStyle: { color: 'rgba(255,255,255,.1)' } } }, series: [{ type: 'radar', data: [{ value: [88, 90, 64, 78, 81, 70], areaStyle: { color: 'rgba(124,58,237,.3)' }, lineStyle: { color: '#8B5CF6', width: 2 }, itemStyle: { color: '#8B5CF6' } }, { value: [92, 88, 80, 82, 90, 85], lineStyle: { color: '#22D3EE', width: 1.5, type: 'dashed' }, itemStyle: { color: '#22D3EE' }, symbolSize: 3 }] }] });
+      const wk = ['S1','S2','S3','S4','S5','S6','S7','S8','S9','S10','S11','S12'];
+      const hR = [74,76,75,78,79,81,80,82,82,null,null,null], hF = [null,null,null,null,null,null,null,null,82,83,84,85], hL = [null,null,null,null,null,null,null,null,82,80,79,78], hH = [null,null,null,null,null,null,null,null,82,86,88,90];
+      mk('ch-fc', { grid: { left: 34, right: 12, top: 16, bottom: 24 }, xAxis: catAx(wk, { boundaryGap: false }), yAxis: valAx({ min: 60, max: 100 }), series: [
+        { type: 'line', data: hL, lineStyle: { opacity: 0 }, stack: 'b', symbol: 'none', silent: true },
+        { type: 'line', data: hH.map((v,i)=>v===null?null:v-hL[i]), lineStyle: { opacity: 0 }, areaStyle: { color: 'rgba(34,211,238,.14)' }, stack: 'b', symbol: 'none', silent: true },
+        { type: 'line', data: hR, lineStyle: { color: '#22D3EE', width: 2.5 }, itemStyle: { color: '#22D3EE' }, symbolSize: 5, areaStyle: { color: 'rgba(34,211,238,.07)' } },
+        { type: 'line', data: hF, lineStyle: { color: '#22D3EE', width: 2, type: 'dashed' }, itemStyle: { color: '#22D3EE' }, symbolSize: 4 }] });
+      const months = ['Mai','Jun','Jul','Ago','Set','Out'];
+      const real = [96.8,95.1,94.2,null,null,null], fc = [null,null,94.2,93.6,93.1,92.8], lo = [null,null,94.2,92.4,91.3,90.6], hi = [null,null,94.2,94.8,94.9,95.0];
+      mk('ch-ret', { grid: { left: 40, right: 14, top: 18, bottom: 26 }, xAxis: catAx(months, { boundaryGap: false }), yAxis: valAx({ min: 88, max: 98, axisLabel: { color: ax.lbl, fontSize: 10, fontFamily: 'IBM Plex Mono', formatter: '{value}%' } }), series: [
+        { type: 'line', data: lo, lineStyle: { opacity: 0 }, stack: 'b', symbol: 'none', silent: true },
+        { type: 'line', data: hi.map((v,i)=>v===null?null:v-lo[i]), lineStyle: { opacity: 0 }, areaStyle: { color: 'rgba(124,58,237,.16)' }, stack: 'b', symbol: 'none', silent: true },
+        { type: 'line', data: real, lineStyle: { color: '#7C3AED', width: 2.5 }, itemStyle: { color: '#7C3AED' }, symbolSize: 6 },
+        { type: 'line', data: fc, lineStyle: { color: '#7C3AED', width: 2, type: 'dashed' }, itemStyle: { color: '#7C3AED' }, symbolSize: 4 },
+        { type: 'line', data: [92,92,92,92,92,92], lineStyle: { color: '#F59E0B', width: 1.5, type: 'dotted' }, symbol: 'none', silent: true }] });
+    }
+
+    if (p === 'tal') {
+      mk('ch-sen', { grid: { left: 90, right: 44, top: 10, bottom: 22 }, xAxis: valAx({ min: 80, max: 100 }), yAxis: { type: 'category', data: ['Especialistas', 'Gerência', 'Diretoria', 'C-Level -1'], axisLine: { show: false }, axisTick: { show: false }, axisLabel: { color: '#9CA3B8', fontSize: 11, fontFamily: 'Sora' } }, series: [{ type: 'bar', data: [95.1, 93.8, 91.2, 96.4], barWidth: 16, itemStyle: { color: (q) => q.value < 92 ? '#F59E0B' : '#7C3AED', borderRadius: [0,4,4,0] }, label: { show: true, position: 'right', color: '#C4B5FD', fontSize: 10, fontFamily: 'IBM Plex Mono', formatter: '{c}%' }, markLine: { symbol: 'none', label: { show: false }, lineStyle: { color: '#F59E0B', type: 'dotted' }, data: [{ xAxis: 92 }] } }] });
+      mk('ch-enps', { grid: { left: 34, right: 14, top: 30, bottom: 24 }, legend: { top: 0, textStyle: { color: '#9CA3B8', fontSize: 10, fontFamily: 'Sora' }, itemWidth: 14, itemHeight: 2 }, xAxis: catAx(['Mai', 'Jun', 'Jul'], { boundaryGap: false }), yAxis: valAx({ min: 20, max: 90 }), series: [
+        { name: 'Ex-Atos BR', type: 'line', data: [58, 66, 71], lineStyle: { color: '#7C3AED', width: 2.5 }, itemStyle: { color: '#7C3AED' } },
+        { name: 'Ex-Atos AR/CL/CO', type: 'line', data: [51, 44, 38], lineStyle: { color: '#F59E0B', width: 2.5 }, itemStyle: { color: '#F59E0B' } },
+        { name: 'Semantix original', type: 'line', data: [72, 70, 73], lineStyle: { color: '#22D3EE', width: 2 }, itemStyle: { color: '#22D3EE' } }] });
+    }
+
+    if (p === 'cli') {
+      mk('ch-nps', { grid: { left: 34, right: 14, top: 16, bottom: 24 }, xAxis: catAx(['Abr (base)', 'Mai', 'Jun', 'Jul'], { boundaryGap: false }), yAxis: valAx({ min: 75, max: 95 }), series: [{ type: 'line', data: [84, 85, 86, 87], lineStyle: { color: '#7C3AED', width: 2.5 }, itemStyle: { color: '#7C3AED' }, symbolSize: 6, areaStyle: { color: 'rgba(124,58,237,.1)' } }] });
+      mk('ch-arr', { grid: { left: 70, right: 44, top: 26, bottom: 22 }, legend: { top: 0, textStyle: { color: '#9CA3B8', fontSize: 10, fontFamily: 'Sora' } }, xAxis: valAx(), yAxis: { type: 'category', data: ['Governo', 'Indústria', 'Utilities', 'Telecom', 'Financeiro'], axisLine: { show: false }, axisTick: { show: false }, axisLabel: { color: '#9CA3B8', fontSize: 11, fontFamily: 'Sora' } }, series: [
+        { name: 'ARR com trava', type: 'bar', stack: 'a', data: [48, 62, 84, 96, 148], barWidth: 15, itemStyle: { color: '#7C3AED' } },
+        { name: 'Vence Q4 sem trava', type: 'bar', stack: 'a', data: [9, 11, 18, 31, 20], barWidth: 15, itemStyle: { color: '#F59E0B', borderRadius: [0,4,4,0] }, label: { show: true, position: 'right', color: '#F59E0B', fontSize: 9.5, fontFamily: 'IBM Plex Mono', formatter: (q) => 'R$' + (q.value + [48,62,84,96,148][q.dataIndex]) + 'M' } }] });
+    }
+
+    if (p === 'ia') {
+      mk('ch-pipe', { grid: { left: 82, right: 48, top: 10, bottom: 22 }, xAxis: valAx(), yAxis: { type: 'category', data: ['Contrato', 'Piloto', 'Proposta', 'Prospecção'], axisLine: { show: false }, axisTick: { show: false }, axisLabel: { color: '#9CA3B8', fontSize: 11, fontFamily: 'Sora' } }, series: [{ type: 'bar', data: [11, 21, 42, 68], barWidth: 18, itemStyle: { color: (q) => q.dataIndex === 2 ? '#F59E0B' : '#7C3AED', borderRadius: [0,4,4,0] }, label: { show: true, position: 'right', color: '#C4B5FD', fontSize: 10, fontFamily: 'IBM Plex Mono', formatter: 'R${c}M' } }] });
+      mk('ch-setor', { grid: { left: 44, right: 20, top: 30, bottom: 30 }, xAxis: valAx({ name: 'Maturidade de dados', nameLocation: 'middle', nameGap: 22, nameTextStyle: { color: '#6B7089', fontSize: 10, fontFamily: 'Sora' }, min: 0, max: 100 }), yAxis: valAx({ name: 'Propensão a IA', nameTextStyle: { color: '#6B7089', fontSize: 10, fontFamily: 'Sora' }, min: 0, max: 100 }), series: [{ type: 'scatter', symbolSize: (d) => Math.sqrt(d[2]) * 3.4, data: [[82, 88, 52, 'Financeiro'], [58, 76, 24, 'Telecom'], [64, 62, 19, 'Utilities'], [46, 71, 14, 'Saúde'], [38, 58, 12, 'Indústria'], [30, 66, 11, 'Governo'], [52, 82, 10, 'Agro']], itemStyle: { color: 'rgba(124,58,237,.75)', borderColor: '#8B5CF6' }, label: { show: true, position: 'top', color: '#9CA3B8', fontSize: 10, fontFamily: 'Sora', formatter: (q) => q.data[3] } }] });
+    }
+
+    if (p === 'p100') {
+      const dias = ['D10','D20','D30','D40','D50','D64','D80','D100'];
+      mk('ch-burn', { grid: { left: 34, right: 14, top: 30, bottom: 24 }, legend: { top: 0, textStyle: { color: '#9CA3B8', fontSize: 10, fontFamily: 'Sora' } }, xAxis: catAx(dias, { boundaryGap: false }), yAxis: valAx({ max: 47 }), series: [
+        { name: 'Plano', type: 'line', data: [4, 9, 15, 22, 30, 40, 44, 47], lineStyle: { color: '#6B7089', width: 2, type: 'dashed' }, itemStyle: { color: '#6B7089' }, symbolSize: 4 },
+        { name: 'Realizado', type: 'line', data: [4, 8, 14, 21, 29, 38, null, null], lineStyle: { color: '#7C3AED', width: 2.5 }, itemStyle: { color: '#7C3AED' }, symbolSize: 6, areaStyle: { color: 'rgba(124,58,237,.08)' } }] });
+      mk('ch-trilha', { grid: { left: 110, right: 40, top: 26, bottom: 22 }, legend: { top: 0, textStyle: { color: '#9CA3B8', fontSize: 10, fontFamily: 'Sora' } }, xAxis: valAx(), yAxis: { type: 'category', data: ['Governança IA', 'Comercial', 'Pessoas/Cultura', 'Tech/Plataforma', 'Jurídico/Contratos'], axisLine: { show: false }, axisTick: { show: false }, axisLabel: { color: '#9CA3B8', fontSize: 11, fontFamily: 'Sora' } }, series: [
+        { name: 'Concluído', type: 'bar', stack: 't', data: [6, 8, 9, 8, 7], barWidth: 14, itemStyle: { color: '#34D399' } },
+        { name: 'Em curso', type: 'bar', stack: 't', data: [2, 1, 2, 2, 1], barWidth: 14, itemStyle: { color: '#7C3AED' } },
+        { name: 'Em risco', type: 'bar', stack: 't', data: [0, 1, 0, 0, 1], barWidth: 14, itemStyle: { color: '#F59E0B', borderRadius: [0,4,4,0] } }] });
+    }
+
+    if (p === 'rk') {
+      mk('ch-matriz', { grid: { left: 44, right: 20, top: 20, bottom: 34 }, xAxis: valAx({ name: 'Probabilidade (%)', nameLocation: 'middle', nameGap: 24, nameTextStyle: { color: '#6B7089', fontSize: 10, fontFamily: 'Sora' }, min: 0, max: 100 }), yAxis: valAx({ name: 'Impacto', nameTextStyle: { color: '#6B7089', fontSize: 10, fontFamily: 'Sora' }, min: 0, max: 100 }), series: [{ type: 'scatter', symbolSize: 22, data: [[72, 82, 'R1'], [45, 88, 'R2'], [58, 60, 'R3'], [41, 74, 'R4'], [30, 52, 'R5']], itemStyle: { color: (q) => q.data[0] > 55 ? 'rgba(245,158,11,.85)' : 'rgba(124,58,237,.8)' }, label: { show: true, position: 'inside', color: '#fff', fontSize: 10, fontFamily: 'IBM Plex Mono', fontWeight: 700, formatter: (q) => q.data[2] } }] });
+    }
+
+    if (p === 'geo') {
+      mk('ch-pais', { grid: { left: 34, right: 14, top: 22, bottom: 24 }, xAxis: catAx(['BR', 'AR', 'CL', 'CO', 'PE', 'UY']), yAxis: valAx({ axisLabel: { color: ax.lbl, fontSize: 10, fontFamily: 'IBM Plex Mono', formatter: '{value}%' } }), series: [{ type: 'bar', data: [61, 12, 9, 8, 6, 4], barWidth: 24, itemStyle: { color: (q) => q.dataIndex === 0 ? '#7C3AED' : '#4B5563', borderRadius: [4,4,0,0] }, label: { show: true, position: 'top', color: '#9CA3B8', fontSize: 10, fontFamily: 'IBM Plex Mono', formatter: '{c}%' } }] });
+      mk('ch-geo', { grid: { left: 34, right: 14, top: 30, bottom: 24 }, legend: { top: 0, textStyle: { color: '#9CA3B8', fontSize: 10, fontFamily: 'Sora' } }, xAxis: catAx(['BR', 'AR', 'CL', 'CO', 'PE', 'UY']), yAxis: valAx({ min: 0, max: 100 }), series: [
+        { name: 'Retenção %', type: 'bar', data: [95, 89, 93, 94, 96, 97], barWidth: 10, itemStyle: { color: '#7C3AED' } },
+        { name: 'NPS', type: 'bar', data: [88, 79, 85, 86, 90, 91], barWidth: 10, itemStyle: { color: '#22D3EE' } },
+        { name: 'Pipeline IA (R$M ×10)', type: 'bar', data: [98, 11, 9, 13, 6, 5], barWidth: 10, itemStyle: { color: '#F59E0B' } }] });
+    }
+
+    if (p === 'nx') {
+      mk('ch-sov', { grid: { left: 34, right: 14, top: 30, bottom: 24 }, legend: { top: 0, textStyle: { color: '#9CA3B8', fontSize: 10, fontFamily: 'Sora' } }, xAxis: catAx(['Jan', 'Fev', 'Mar', 'Abr', 'Mai', 'Jun'], { boundaryGap: false }), yAxis: valAx({ axisLabel: { color: ax.lbl, fontSize: 10, fontFamily: 'IBM Plex Mono', formatter: '{value}%' } }), series: [
+        { name: 'Semantix', type: 'line', data: [7, 8, 9, 13, 14, 14], lineStyle: { color: '#7C3AED', width: 2.5 }, itemStyle: { color: '#7C3AED' }, areaStyle: { color: 'rgba(124,58,237,.1)' } },
+        { name: 'Accenture', type: 'line', data: [22, 22, 21, 20, 21, 22], lineStyle: { color: '#6B7089', width: 2 }, itemStyle: { color: '#6B7089' } },
+        { name: 'IBM', type: 'line', data: [15, 14, 14, 13, 13, 12], lineStyle: { color: '#4B5563', width: 2 }, itemStyle: { color: '#4B5563' } },
+        { name: 'Globant', type: 'line', data: [9, 10, 10, 9, 9, 10], lineStyle: { color: '#22D3EE', width: 2 }, itemStyle: { color: '#22D3EE' } }] });
+    }
+  }
+
+  go(page) { this.setState({ page }); }
+
+  askOracle() {
+    const q = (this.state.oracleDraft || '').trim();
+    this.setState({ oracleOpen: true, oracleStatus: 'CONSULTANDO…', oracleText: 'Analisando dados internos e fontes externas…', oracleFontes: '' });
+    setTimeout(() => {
+      const canned = this.oracleAnswer(q);
+      this.setState({ oracleStatus: 'ATIVA', oracleText: canned.text, oracleFontes: canned.fontes, oracleDraft: '' });
+    }, 1400);
+  }
+  oracleAnswer(q) {
+    const s = (q || '').toLowerCase();
+    if (s.includes('retenc') || s.includes('talent') || s.includes('argentin')) return {
+      text: 'Síntese: a retenção agregada (94,2%) está acima da meta, mas é um indicador atrasado. Três fatores à frente do número: (1) os bônus de retenção assinados no closing têm cliff em D-90 — 30/jul; o comportamento real da base só será observável em agosto; (2) a Argentina combina eNPS em queda (38, -13 em dois pulsos) com mercado local aquecido por contratações da Globant e Mercado Libre — os 5 nomes em risco concentram 80% do conhecimento dos contratos de utilities AR; (3) benchmark de integrações regionais mostra pico de saídas entre o 4º e o 7º mês, não nos primeiros 90 dias. Recomendação: antecipar conversas de carreira individuais para antes do cliff, não depois.',
+      fontes: 'FONTES: HRIS combinado · pulso eNPS jun/26 · benchmark M&A LatAm 2019-2025 · sinais de mercado AR (deep search)'
+    };
+    if (s.includes('pipeline') || s.includes('ia') || s.includes('convers')) return {
+      text: 'Síntese: o funil de IA não tem problema de volume (R$ 142M, +R$ 38M no tri) e sim de conversão no estágio proposta→piloto (50% vs 62% plano). Padrão consistente com dual rate card: a força de vendas legada precifica projetos de IA com a lógica de margem de infraestrutura, gerando propostas 15-20% acima do mercado para pilotos. O dado que confirma: propostas originadas por vendedores Semantix-original convertem a 64%; as originadas por ex-Atos, a 41%. Não é problema de pessoas — é de instrumento. Recomendação: deal desk unificado com pricing de piloto padronizado (fee fixo + success fee) antes de agosto, e pareamento comercial nas 20 contas prioritárias.',
+      fontes: 'FONTES: CRM combinado · análise de win/loss Q2 · tabela de preços legada Atos · benchmark de pricing de pilotos de IA enterprise'
+    };
+    return {
+      text: 'Síntese: a integração está em D-64 com índice 82/100 e dois vetores em atenção — retenção Argentina e conversão do pipeline de IA. Ambos são tratáveis nos próximos 30 dias e nenhum compromete a tese da aquisição. O risco real de médio prazo não está no cockpit: é a expectativa de captura de sinergias em 12 meses criada pelo anúncio, contra um benchmark de 18-24 meses para integrações deste porte. Recomendação: calibrar a narrativa com o conselho antes da comunicação de resultados do Q3, apresentando a curva em J esperada com marcos verificáveis.',
+      fontes: 'FONTES: dados internos do cockpit · benchmark de sinergias pós-M&A · histórico de comunicações STIX.F'
+    };
+  }
+  closeOracle() { this.setState({ oracleOpen: false }); }
+
+  addSinal() {
+    const t = (this.state.sfDraft || '').trim();
+    if (!t) return;
+    const novo = { data: '03 JUL', tag: 'NOVO', cor: '#22D3EE', texto: t, analise: 'Classificação do Agente SP pendente — será correlacionado com os indicadores dos módulos na próxima atualização.' };
+    this.setState({ sinaisExtra: [novo].concat(this.state.sinaisExtra), sfDraft: '' });
+  }
+
+  renderVals() {
+    const st = this.state, self = this;
+    const pages = [
+      { key: 'ov', label: 'Visão Geral', en: 'Overview', title: 'Visão Geral da Integração', tEn: 'Integration Overview' },
+      { key: 'tal', label: 'Talentos & Retenção', en: 'Talent & Retention', title: 'Talentos & Retenção', tEn: 'Talent & Retention' },
+      { key: 'cli', label: 'Clientes Legados & NPS', en: 'Legacy Accounts & NPS', title: 'Clientes Legados & NPS', tEn: 'Legacy Accounts' },
+      { key: 'ia', label: 'Pipeline de IA', en: 'AI Pipeline', title: 'Pipeline de IA — Cross-sell & Up-sell', tEn: 'AI Pipeline' },
+      { key: 'p100', label: 'Plano 100 Dias', en: '100-Day Plan', title: 'Plano de 100 Dias', tEn: '100-Day Plan' },
+      { key: 'rk', label: 'Riscos', en: 'Risk Board', title: 'Riscos de Integração', tEn: 'Risk Board' },
+      { key: 'geo', label: 'Visão por País', en: 'Country View', title: 'Visão por País', tEn: 'Country View' },
+      { key: 'nx', label: 'Narrativa Externa', en: 'External Narrative', title: 'Narrativa Externa & Mercado', tEn: 'External Narrative' },
+      { key: 'sf', label: 'Sinais Fracos', en: 'Weak Signals', title: 'Sinais Fracos', tEn: 'Weak Signals' },
+      { key: 'doc', label: 'Documentos', en: 'Data Room', title: 'Documentos & Carga de Dados', tEn: 'Data Room' }
+    ];
+    const cur = pages.find(x => x.key === st.page);
+    const navItems = pages.map(x => ({
+      label: x.label, en: x.en,
+      bg: x.key === st.page ? 'rgba(124,58,237,.14)' : 'transparent',
+      bc: x.key === st.page ? '#7C3AED' : 'transparent',
+      color: x.key === st.page ? '#fff' : '#9CA3B8',
+      fw: x.key === st.page ? '600' : '400',
+      go: () => self.go(x.key)
+    }));
+
+    const sinaisBase = [
+      { data: '01 JUL', tag: 'CLIENTE', cor: '#F59E0B', texto: 'CTO de banco top-5 comentou em jantar que "a Semantix agora é grande demais para ser boutique e pequena demais para ser IBM".', analise: 'Agente SP: sinal de posicionamento — coincide com queda de 6% em RFPs convidadas no segmento financeiro. Sugere reforçar narrativa de "profundidade + escala" nos 10 maiores clientes financeiros antes do ciclo de orçamento de setembro.' },
+      { data: '28 JUN', tag: 'TIME', cor: '#F87171', texto: 'Gerentes ex-Atos em Buenos Aires marcando reuniões sem convidar pares da Semantix original. Terceira ocorrência no mês.', analise: 'Agente SP: padrão de "integração paralela" — correlaciona com eNPS AR em queda. Historicamente precede saídas em bloco quando persiste >60 dias. Recomenda-se presença física de liderança sênior em BA em julho.' },
+      { data: '24 JUN', tag: 'CONCORRENTE', cor: '#22D3EE', texto: 'Accenture abordou dois clientes utilities da base legada oferecendo "auditoria gratuita de governança de IA".', analise: 'Agente SP: movimento defensivo direto contra o selo ABRIA. Provável teste de vulnerabilidade da base durante integração. Contramedida: antecipar renovação com adendo de governança nos 2 contratos.' },
+      { data: '19 JUN', tag: 'REGULATÓRIO', cor: '#C4B5FD', texto: 'BCB sinalizou em consulta pública que exigirá explicabilidade de modelos de crédito a partir de 2027.', analise: 'Agente SP: vento de cauda — capacidade de explicabilidade da Suite é diferencial direto. Janela de 6 meses para empacotar offering regulatório antes dos concorrentes.' }
+    ];
+
+    const documentos = [
+      { prior: 'P1', corP: '#F87171', nome: 'Export HRIS — headcount e saídas', desc: 'Base nominal, senioridade, país, data de saída', fonte: 'Workday / ADP', alimenta: 'Talentos · Visão Geral', k: 'hris' },
+      { prior: 'P1', corP: '#F87171', nome: 'Pipeline comercial de IA', desc: 'Oportunidades, estágio, valor, origem do vendedor', fonte: 'Salesforce / CRM', alimenta: 'Pipeline IA', k: 'crm' },
+      { prior: 'P1', corP: '#F87171', nome: 'Contratos legados — vencimentos e travas', desc: 'ARR, cláusulas de continuidade, datas de renovação', fonte: 'Jurídico / CLM', alimenta: 'Clientes · Riscos', k: 'clm' },
+      { prior: 'P1', corP: '#F87171', nome: 'Plano de integração 100 dias', desc: 'Milestones, owners, dependências, baseline', fonte: 'PMO de Integração', alimenta: '100 Dias · Visão Geral', k: 'pmo' },
+      { prior: 'P2', corP: '#F59E0B', nome: 'Pesquisa de pulso eNPS', desc: 'Resultados por origem (ex-Atos / Semantix) e país', fonte: 'Qualtrics / Pulses', alimenta: 'Talentos · Sinais', k: 'enps' },
+      { prior: 'P2', corP: '#F59E0B', nome: 'NPS e health score de clientes', desc: 'Por conta, setor e país, com baseline pré-closing', fonte: 'CS / Gainsight', alimenta: 'Clientes', k: 'nps' },
+      { prior: 'P2', corP: '#F59E0B', nome: 'Fechamento financeiro mensal', desc: 'Receita, margem por país e por linha de serviço', fonte: 'ERP / FP&A', alimenta: 'Países · Visão Geral', k: 'fin' },
+      { prior: 'P2', corP: '#F59E0B', nome: 'Registro de riscos do PMO', desc: 'Matriz completa com owners e planos de mitigação', fonte: 'PMO de Integração', alimenta: 'Riscos', k: 'rsk' },
+      { prior: 'P3', corP: '#9CA3B8', nome: 'Plano de retenção — bônus e cliffs', desc: 'Valores, datas de vesting, elegíveis', fonte: 'RH / Remuneração', alimenta: 'Talentos · Preditivo', k: 'ret' },
+      { prior: 'P3', corP: '#9CA3B8', nome: 'Clipping e share of voice', desc: 'Menções, sentimento, SOV vs concorrentes', fonte: 'Agência / Meltwater', alimenta: 'Narrativa', k: 'sov' },
+      { prior: 'P3', corP: '#9CA3B8', nome: 'Tabelas de preço legadas Atos', desc: 'Rate cards por serviço e país', fonte: 'Comercial legado', alimenta: 'Pipeline IA · Preditivo', k: 'price' },
+      { prior: 'P3', corP: '#9CA3B8', nome: 'Atas do comitê de integração', desc: 'Decisões, pendências e escalações semanais', fonte: 'Secretaria executiva', alimenta: 'Todos os módulos', k: 'atas' }
+    ].map(d => {
+      const up = !!st.docsUp[d.k];
+      return Object.assign({}, d, {
+        status: up ? 'CARREGADO' : 'PENDENTE',
+        corS: up ? '#34D399' : '#6B7089',
+        btnLabel: up ? '✓ Recebido' : 'Upload',
+        btnBg: up ? 'rgba(52,211,153,.12)' : 'rgba(124,58,237,.18)',
+        btnFg: up ? '#34D399' : '#C4B5FD',
+        upload: () => { const n = Object.assign({}, self.state.docsUp); n[d.k] = !n[d.k]; self.setState({ docsUp: n }); }
+      });
+    });
+    const nUp = Object.values(st.docsUp).filter(Boolean).length;
+
+    return {
+      pageTitle: cur.title, pageEn: cur.tEn, navItems,
+      p_ov: st.page === 'ov', p_tal: st.page === 'tal', p_cli: st.page === 'cli', p_ia: st.page === 'ia', p_100: st.page === 'p100',
+      p_rk: st.page === 'rk', p_geo: st.page === 'geo', p_nx: st.page === 'nx', p_sf: st.page === 'sf', p_doc: st.page === 'doc',
+
+      semaforos: [
+        { label: 'TALENTOS', valor: '94,2%', sub: 'retenção-chave · meta 92%', dot: '#34D399', border: '#262A3D', go: () => self.go('tal') },
+        { label: 'CLIENTES', valor: 'NPS 87', sub: 'base legada · baseline 84', dot: '#34D399', border: '#262A3D', go: () => self.go('cli') },
+        { label: 'PIPELINE IA', valor: 'R$ 142M', sub: 'conversão abaixo do plano', dot: '#F59E0B', border: '#F59E0B55', go: () => self.go('ia') },
+        { label: 'CULTURA', valor: 'eNPS 61', sub: 'bimodal — AR em queda', dot: '#34D399', border: '#262A3D', go: () => self.go('tal') },
+        { label: '100 DIAS', valor: '38/47', sub: 'milestones no prazo · 81%', dot: '#34D399', border: '#262A3D', go: () => self.go('p100') },
+        { label: 'RISCOS', valor: '2/5', sub: 'riscos em atenção', dot: '#F59E0B', border: '#F59E0B55', go: () => self.go('rk') }
+      ],
+
+      preditivosOv: [
+        { prob: '72%', cor: '#F59E0B', texto: 'A retenção de 94,2% embute bônus com cliff de vesting em D-90 (30/jul). O comportamento real da base só aparece em agosto — cohorts de M&A regionais mostram pico de saídas entre o 4º e 7º mês. Antecipar conversas de carreira para antes do cliff.' },
+        { prob: '64%', cor: '#F59E0B', texto: 'Renovação de 96% é inflada por cláusulas de continuidade pré-closing. O teste real são os 11 vencimentos sem trava no Q4 — R$ 89M de ARR, 60% em telecom e utilities, exatamente onde a Accenture está sondando a base.' },
+        { prob: '81%', cor: '#34D399', texto: 'Expectativa de sinergia criada no anúncio assume captura em 12 meses; benchmark de 40+ integrações indica 18-24. Calibrar a narrativa com o conselho antes do Q3 earnings evita reprecificação de expectativa no pior momento.' }
+      ],
+      preditivosTal: [
+        { prob: '72%', cor: '#F59E0B', texto: 'Probabilidade de 2+ saídas-chave na Argentina em 30 dias: eNPS local caiu para 38 e Globant/MELI contratam agressivamente em BA. Os 5 nomes em risco concentram 80% do conhecimento dos contratos de utilities AR.' },
+        { prob: '—', cor: '#C4B5FD', texto: 'A média de eNPS 61 é vaidade estatística: a distribuição é bimodal (BR ex-Atos 71 × AR/CL/CO 38). Decisões tomadas sobre a média vão subtratar exatamente o cluster onde o risco mora.' },
+        { prob: '58%', cor: '#F59E0B', texto: 'Diretoria é a única faixa abaixo da meta (91,2%). Padrão típico pós-M&A: camada intermediária perde poder antes de perder cargo. Se 2 diretores saírem, a régua informal de "quem manda" muda para pior nos times abaixo.' }
+      ],
+      preditivosCli: [
+        { prob: '64%', cor: '#F59E0B', texto: 'Q4 concentra R$ 89M de ARR vencendo sem trava contratual. Blindagem via adendo de governança de IA (selo ABRIA) transforma renovação defensiva em up-sell — e neutraliza a "auditoria gratuita" da Accenture.' },
+        { prob: '—', cor: '#C4B5FD', texto: 'NPS 87 subindo durante integração é atípico (mediana do benchmark: -4 a -6 pts nos primeiros 6 meses). Ou a execução está excepcional, ou a amostra de respondentes mudou. Verificar taxa de resposta antes de comemorar.' },
+        { prob: '46%', cor: '#34D399', texto: 'As 2 contas telecom em atenção compartilham o mesmo executivo legado que ainda não teve conversa de permanência. Resolver a pessoa resolve as contas — o inverso não é verdade.' }
+      ],
+      preditivosIa: [
+        { prob: '—', cor: '#F59E0B', texto: 'Conversão proposta→piloto: vendedores Semantix-original convertem a 64%, ex-Atos a 41%. Não é competência — é dual rate card: a lógica de margem de infra precifica pilotos 15-20% acima do mercado. Deal desk unificado resolve em um ciclo.' },
+        { prob: '88%', cor: '#34D399', texto: 'Probabilidade de fechar 3 pilotos em financeiro até 15/ago mantido o ritmo. Priorizar os que geram case público: o primeiro case regulado com governança ABRIA vale mais que R$ 10M de pipeline novo.' },
+        { prob: '67%', cor: '#F59E0B', texto: 'Agro tem a maior propensão (82) e o menor pipeline (R$ 10M): a base legada Atos não tinha cobertura no setor. É o único quadrante onde contratar vendedor especializado supera cross-sell — decisão de estrutura, não de campanha.' }
+      ],
+      preditivosRk: [
+        { prob: '—', cor: '#F59E0B', texto: 'Risco não mapeado: sobrecarga do próprio CEO. 4 compromissos públicos + integração + operação simultâneos. Em integrações analisadas, a agenda externa do CEO no M3-M6 correlaciona negativamente com velocidade de decisão interna. Delegar narrativa de 2º nível ao Chairman.' },
+        { prob: '—', cor: '#F59E0B', texto: 'Dependência jurídica externa no M-44 (Chile) é o único caminho crítico com owner fora da empresa. Todo atraso de terceiro em milestone crítico deve ter plano B interno com gatilho de data — hoje não tem.' },
+        { prob: '—', cor: '#C4B5FD', texto: 'A matriz atual só tem riscos de execução. Falta o risco de tese: se a conversão de IA não corrigir até Q4, o problema deixa de ser operacional e passa a ser de valuation da aquisição — outro fórum, outra conversa.' }
+      ],
+
+      talentosRisco: [
+        { nome: 'Dir. Delivery Utilities', pais: 'AR', criticidade: 'Crítica', cor: '#F87171', acao: 'Pacote de retenção + rota de carreira regional', prazo: '08 JUL' },
+        { nome: 'Arq. Chefe Cloud', pais: 'AR', criticidade: 'Crítica', cor: '#F87171', acao: 'Conversa CEO + projeto âncora de IA', prazo: '10 JUL' },
+        { nome: 'Ger. Contas Telecom', pais: 'AR', criticidade: 'Alta', cor: '#F59E0B', acao: 'Bônus de permanência + dupla com AE Semantix', prazo: '15 JUL' },
+        { nome: 'Líder SecOps', pais: 'BR', criticidade: 'Alta', cor: '#F59E0B', acao: 'Promoção antecipada — aprovação pendente', prazo: '12 JUL' },
+        { nome: 'Ger. Projetos Gov', pais: 'BR', criticidade: 'Média', cor: '#9CA3B8', acao: 'Mentoria executiva + visibilidade no comitê', prazo: '22 JUL' }
+      ],
+      contasAtencao: [
+        { conta: 'Telecom Andina', setor: 'TELCO', arr: 'R$ 31M', situacao: 'RFP aberta a concorrentes; executivo legado sem conversa de permanência', resp: 'CEO' },
+        { conta: 'Operadora Cone Sul', setor: 'TELCO', arr: 'R$ 18M', situacao: 'Renovação Q4 sem trava; sondada pela Accenture', resp: 'VP Com.' },
+        { conta: 'Energética BR', setor: 'UTIL', arr: 'R$ 22M', situacao: 'Insatisfação com SLA de transição; plano de recuperação em curso', resp: 'COO' }
+      ],
+      oportunidades: [
+        { cliente: 'Banco Top-5 BR', solucao: 'Antifraude + governança', valor: 'R$ 18M', estagio: 'Piloto — resultados em validação; case público em negociação', fech: 'AGO' },
+        { cliente: 'Seguradora Regional', solucao: 'Sinistros preditivos', valor: 'R$ 9M', estagio: 'Proposta — pricing revisado pelo deal desk', fech: 'AGO' },
+        { cliente: 'Utility CO', solucao: 'Anomalias SCADA', valor: 'R$ 12M', estagio: 'Piloto — replicação do case BR com ajuste regulatório', fech: 'SET' },
+        { cliente: 'Telecom Andina', solucao: 'Churn + atendimento IA', valor: 'R$ 14M', estagio: 'Proposta — vinculada à blindagem da conta', fech: 'SET' },
+        { cliente: 'Agroindústria Sul', solucao: 'Yield prediction', valor: 'R$ 7M', estagio: 'Prospecção — primeiro logo do setor; exige vendedor dedicado', fech: 'OUT' }
+      ],
+      milestones: [
+        { id: 'M-41', nome: 'Unificação de folha e benefícios BR', trilha: 'Pessoas', prazo: '11 JUL', status: 'No prazo', cor: '#34D399' },
+        { id: 'M-42', nome: 'Deal desk unificado com pricing de pilotos', trilha: 'Comercial', prazo: '18 JUL', status: 'Em risco — decisão de rate card pendente', cor: '#F59E0B' },
+        { id: 'M-43', nome: 'Selo ABRIA estendido à base legada (fase 1)', trilha: 'Governança IA', prazo: '25 JUL', status: 'No prazo', cor: '#34D399' },
+        { id: 'M-44', nome: 'Unificação de contratos Chile', trilha: 'Jurídico', prazo: '30 JUL', status: 'Em risco — dependência de escritório externo', cor: '#F59E0B' },
+        { id: 'M-45', nome: 'Programa AI Champions — turma 2 (AR/CL)', trilha: 'Pessoas', prazo: '01 AGO', status: 'No prazo', cor: '#34D399' },
+        { id: 'M-46', nome: 'Migração de 3 clientes-piloto para AI Suite', trilha: 'Tech', prazo: '08 AGO', status: 'No prazo', cor: '#34D399' }
+      ],
+      riscos: [
+        { n: 1, nome: 'Perda de talentos críticos ex-Atos', owner: 'CHRO', status: 'Atenção', cor: '#F59E0B', mitigacao: 'Plano individual para 7 nomes; conversas antes do cliff de 30/jul' },
+        { n: 2, nome: 'Churn de clientes grandes na transição', owner: 'CEO', status: 'Atenção', cor: '#F59E0B', mitigacao: 'Blindagem das 3 contas; adendo de governança nas renovações Q4' },
+        { n: 3, nome: 'Choque cultural entre operações', owner: 'CHRO', status: 'Sob controle', cor: '#34D399', mitigacao: 'AI Champions + presença de liderança em BA em julho' },
+        { n: 4, nome: 'Atraso na captura de sinergias de IA', owner: 'VP Com.', status: 'Sob controle', cor: '#34D399', mitigacao: 'Deal desk (M-42) + 3 pilotos financeiro até 15/ago' },
+        { n: 5, nome: 'Variação regulatória multi-país', owner: 'Jurídico', status: 'Sob controle', cor: '#34D399', mitigacao: 'Framework central adaptado por jurisdição; BCB monitorado' }
+      ],
+      paises: [
+        { pais: 'Brasil', receita: '61%', retencao: '95,0%', corRet: '#34D399', nps: '88', pipeline: 'R$ 98M', leitura: 'Motor da operação; concentração é o risco — 3 contas = 28% do ARR' },
+        { pais: 'Argentina', receita: '12%', retencao: '89,1%', corRet: '#F87171', nps: '79', pipeline: 'R$ 11M', leitura: 'Único país abaixo da meta de retenção; ação presencial em julho' },
+        { pais: 'Chile', receita: '9%', retencao: '93,4%', corRet: '#34D399', nps: '85', pipeline: 'R$ 9M', leitura: 'Estável; M-44 (contratos) é a única pendência relevante' },
+        { pais: 'Colômbia', receita: '8%', retencao: '94,2%', corRet: '#34D399', nps: '86', pipeline: 'R$ 13M', leitura: 'Melhor conversão de IA fora do BR; candidato a 2º case regional' },
+        { pais: 'Peru', receita: '6%', retencao: '96,0%', corRet: '#34D399', nps: '90', pipeline: 'R$ 6M', leitura: 'Pequeno e saudável; sem ação necessária' },
+        { pais: 'Uruguai', receita: '4%', retencao: '97,1%', corRet: '#34D399', nps: '91', pipeline: 'R$ 5M', leitura: 'Hub de nearshore potencial — avaliar no plano 2027' }
+      ],
+      agenda: [
+        { data: '09 JUL', titulo: 'IT Forum Trends — keynote CEO', detalhe: 'Primeira aparição pública pós-D-60; narrativa: execução, não promessa' },
+        { data: '17 JUL', titulo: 'Earnings call STIX.F Q2', detalhe: 'Analistas vão perguntar sobre ritmo de sinergias — preparar curva em J' },
+        { data: '23 JUL', titulo: 'Podcast IT Forum Líderes', detalhe: 'Pauta: integração cultural; oportunidade de falar aos times internamente via canal externo' },
+        { data: '30 JUL', titulo: 'Accenture — resultados globais', detalhe: 'Monitorar menções a LatAm e investimento em IA na região' }
+      ],
+      sinais: st.sinaisExtra.concat(sinaisBase),
+      sfDraft: st.sfDraft,
+      onSfDraft: (e) => self.setState({ sfDraft: e.target.value }),
+      onSfKey: (e) => { if (e.key === 'Enter') self.addSinal(); },
+      addSinal: () => self.addSinal(),
+
+      documentos,
+      docStats: nUp + '/12 CARREGADOS · ' + (12 - nUp) + ' PENDENTES',
+
+      oracleOpen: st.oracleOpen, oracleText: st.oracleText, oracleFontes: st.oracleFontes, oracleStatus: st.oracleStatus, oracleDraft: st.oracleDraft,
+      onOracleDraft: (e) => self.setState({ oracleDraft: e.target.value }),
+      onOracleKey: (e) => { if (e.key === 'Enter') self.askOracle(); },
+      askOracle: () => self.askOracle(),
+      closeOracle: () => self.closeOracle()
+    };
+  }
+}
+</script>
+</body>
+</html>

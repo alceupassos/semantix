@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet data-dc-atomics>
+<meta name="design_doc_mode" content="canvas">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/echarts@5.5.1/dist/echarts.min.js"></script>
+<style>
+body{margin:0;background:#101018;font-family:'Sora',system-ui,sans-serif}
+@keyframes tick{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(124,58,237,.45)}70%{box-shadow:0 0 0 22px rgba(124,58,237,0)}100%{box-shadow:0 0 0 0 rgba(124,58,237,0)}}
+.dv-turn{padding:40px 44px 32px;scroll-margin-top:16px}
+.dv-thd{display:flex;align-items:baseline;gap:10px;margin:0 0 20px}
+.dv-tid{font:600 10px 'IBM Plex Mono',monospace;padding:3px 7px;background:#fff;color:#101018;border-radius:4px;text-decoration:none}
+.dv-tname{font:600 13px/1.2 'Sora',sans-serif;color:#fff}
+.dv-opts{display:flex;flex-wrap:wrap;gap:40px;align-items:flex-start}
+.dv-opt{flex:none;display:flex;flex-direction:column;gap:9px;scroll-margin-top:16px}
+.dv-oid{font:600 10.5px 'IBM Plex Mono',monospace;padding:3px 7px;background:rgba(255,255,255,.14);color:#fff;border-radius:5px;text-decoration:none}
+.dv-olabel{display:flex;align-items:baseline;gap:8px;font:400 11px/1.3 'Sora',sans-serif;color:rgba(255,255,255,.6)}
+.dv-card{max-width:100%;border-radius:10px;box-shadow:0 8px 40px rgba(0,0,0,.5);overflow:hidden}
+.dv-opt:target .dv-oid{background:#7C3AED;color:#fff}
+.dv-next{margin:24px 0 0;font:12px/1.5 'Sora',sans-serif;color:rgba(255,255,255,.45)}
+</style>
+</helmet>
+
+<section class="dv-turn" id="t1">
+<div class="dv-thd"><a class="dv-tid" href="#t1">1</a><span class="dv-tname">Cockpit de Gestão — 3 direções para a Visão Geral · Dados: mock realista (D-64 da integração)</span></div>
+<div class="dv-opts">
+
+<!-- ============ 1a SALA DE COMANDO (dark) ============ -->
+<div class="dv-opt" id="1a">
+<div class="dv-olabel"><a class="dv-oid" href="#1a">1a</a>Sala de Comando — dark, densidade alta, foco em monitoramento contínuo</div>
+<div class="dv-card" style="width:1360px;background:#0B0D14;color:#E8E8F0;display:flex;flex-direction:column">
+  <!-- ticker -->
+  <div style="background:#07080D;border-bottom:1px solid #1C1F2E;overflow:hidden;white-space:nowrap;height:34px;display:flex;align-items:center">
+    <div style="flex:none;background:#7C3AED;color:#fff;font:600 10px 'IBM Plex Mono',monospace;padding:0 12px;height:34px;display:flex;align-items:center;letter-spacing:.08em;z-index:2">LIVE</div>
+    <div style="display:inline-flex;gap:0;animation:tick 45s linear infinite">
+      <span style="font:500 11px 'IBM Plex Mono',monospace;color:#9CA3B8;padding-left:24px">RETENÇÃO-CHAVE 94,2% <span style="color:#34D399">▲ meta 92%</span> &nbsp;·&nbsp; NPS LEGADO 87 <span style="color:#34D399">▲ +3 vs baseline</span> &nbsp;·&nbsp; PIPELINE IA R$ 142M &nbsp;·&nbsp; STIX.F US$ 2,84 <span style="color:#34D399">+1,4%</span> &nbsp;·&nbsp; USD/BRL 5,21 &nbsp;·&nbsp; MILESTONE M-38 CONCLUÍDO NO PRAZO &nbsp;·&nbsp; <span style="color:#F59E0B">RISCO: 3 saídas potenciais — Argentina</span> &nbsp;·&nbsp; <span style="color:#F87171">CONCORRÊNCIA: Accenture anuncia hub de IA em SP</span> &nbsp;·&nbsp;</span>
+      <span style="font:500 11px 'IBM Plex Mono',monospace;color:#9CA3B8;padding-left:24px">RETENÇÃO-CHAVE 94,2% <span style="color:#34D399">▲ meta 92%</span> &nbsp;·&nbsp; NPS LEGADO 87 <span style="color:#34D399">▲ +3 vs baseline</span> &nbsp;·&nbsp; PIPELINE IA R$ 142M &nbsp;·&nbsp; STIX.F US$ 2,84 <span style="color:#34D399">+1,4%</span> &nbsp;·&nbsp; USD/BRL 5,21 &nbsp;·&nbsp; MILESTONE M-38 CONCLUÍDO NO PRAZO &nbsp;·&nbsp; <span style="color:#F59E0B">RISCO: 3 saídas potenciais — Argentina</span> &nbsp;·&nbsp; <span style="color:#F87171">CONCORRÊNCIA: Accenture anuncia hub de IA em SP</span> &nbsp;·&nbsp;</span>
+    </div>
+  </div>
+  <div style="display:flex;min-height:760px">
+    <!-- sidebar -->
+    <div style="flex:none;width:216px;background:#07080D;border-right:1px solid #1C1F2E;padding:20px 0;display:flex;flex-direction:column;gap:2px">
+      <div style="padding:0 20px 18px;display:flex;flex-direction:column;gap:2px">
+        <div style="font:800 15px 'Sora';color:#fff;letter-spacing:-.01em">SEMANTIX</div>
+        <div style="font:500 9.5px 'IBM Plex Mono',monospace;color:#7C3AED;letter-spacing:.14em">COCKPIT · INTEGRAÇÃO</div>
+      </div>
+      <div style="display:flex;flex-direction:column">
+        <div style="display:flex;align-items:center;gap:10px;padding:9px 20px;background:rgba(124,58,237,.14);border-left:2px solid #7C3AED;font:600 12px 'Sora';color:#fff">Visão Geral <span style="font:400 9px 'Sora';color:#6B7089">Overview</span></div>
+        <div style="display:flex;align-items:center;gap:10px;padding:9px 20px;border-left:2px solid transparent;font:400 12px 'Sora';color:#9CA3B8">Talentos &amp; Retenção</div>
+        <div style="display:flex;align-items:center;gap:10px;padding:9px 20px;border-left:2px solid transparent;font:400 12px 'Sora';color:#9CA3B8">Clientes Legados &amp; NPS</div>
+        <div style="display:flex;align-items:center;gap:10px;padding:9px 20px;border-left:2px solid transparent;font:400 12px 'Sora';color:#9CA3B8">Pipeline de IA</div>
+        <div style="display:flex;align-items:center;gap:10px;padding:9px 20px;border-left:2px solid transparent;font:400 12px 'Sora';color:#9CA3B8">Plano 100 Dias</div>
+        <div style="display:flex;align-items:center;gap:10px;padding:9px 20px;border-left:2px solid transparent;font:400 12px 'Sora';color:#9CA3B8">Riscos</div>
+        <div style="display:flex;align-items:center;gap:10px;padding:9px 20px;border-left:2px solid transparent;font:400 12px 'Sora';color:#9CA3B8">Visão por País</div>
+        <div style="display:flex;align-items:center;gap:10px;padding:9px 20px;border-left:2px solid transparent;font:400 12px 'Sora';color:#9CA3B8">Narrativa Externa</div>
+        <div style="display:flex;align-items:center;gap:10px;padding:9px 20px;border-left:2px solid transparent;font:400 12px 'Sora';color:#9CA3B8">Sinais Fracos</div>
+      </div>
+      <div style="margin-top:auto;padding:16px 20px;border-top:1px solid #1C1F2E">
+        <div style="font:500 9px 'IBM Plex Mono',monospace;color:#6B7089;letter-spacing:.1em">AGENTE DE IA</div>
+        <div style="font:600 11px 'Sora';color:#C4B5FD;margin-top:3px">Strategy Partners</div>
+        <div style="display:flex;align-items:center;gap:6px;margin-top:4px"><span style="width:6px;height:6px;border-radius:50%;background:#34D399"></span><span style="font:400 10px 'Sora';color:#6B7089">Operacional</span></div>
+      </div>
+    </div>
+    <!-- main -->
+    <div style="flex:1;padding:24px 28px;display:flex;flex-direction:column;gap:20px;min-width:0">
+      <div style="display:flex;align-items:baseline;justify-content:space-between;gap:16px">
+        <div>
+          <div style="font:700 21px 'Sora';color:#fff;letter-spacing:-.01em">Visão Geral da Integração</div>
+          <div style="font:400 11.5px 'Sora';color:#6B7089;margin-top:3px">Integration Overview · Atos South America → Semantix</div>
+        </div>
+        <div style="display:flex;align-items:center;gap:14px">
+          <div style="font:500 11px 'IBM Plex Mono',monospace;color:#9CA3B8">QUI 03 JUL 2026 · 09:42 BRT</div>
+          <div style="background:#12141F;border:1px solid #262A3D;border-radius:6px;padding:7px 14px;font:600 12px 'IBM Plex Mono',monospace;color:#C4B5FD">DIA 64 / 100</div>
+        </div>
+      </div>
+      <!-- semáforos -->
+      <div style="display:grid;grid-template-columns:repeat(6,1fr);gap:12px">
+        <div style="background:#12141F;border:1px solid #262A3D;border-radius:8px;padding:14px 16px"><div style="display:flex;align-items:center;gap:8px"><span style="width:9px;height:9px;border-radius:50%;background:#34D399"></span><span style="font:500 10px 'Sora';color:#9CA3B8;letter-spacing:.04em">TALENTOS</span></div><div style="font:700 22px 'Sora';color:#fff;margin-top:8px">94,2%</div><div style="font:400 10px 'Sora';color:#6B7089">retenção-chave · meta 92%</div></div>
+        <div style="background:#12141F;border:1px solid #262A3D;border-radius:8px;padding:14px 16px"><div style="display:flex;align-items:center;gap:8px"><span style="width:9px;height:9px;border-radius:50%;background:#34D399"></span><span style="font:500 10px 'Sora';color:#9CA3B8;letter-spacing:.04em">CLIENTES</span></div><div style="font:700 22px 'Sora';color:#fff;margin-top:8px">NPS 87</div><div style="font:400 10px 'Sora';color:#6B7089">base legada · baseline 84</div></div>
+        <div style="background:#12141F;border:1px solid #F59E0B55;border-radius:8px;padding:14px 16px"><div style="display:flex;align-items:center;gap:8px"><span style="width:9px;height:9px;border-radius:50%;background:#F59E0B"></span><span style="font:500 10px 'Sora';color:#9CA3B8;letter-spacing:.04em">PIPELINE IA</span></div><div style="font:700 22px 'Sora';color:#fff;margin-top:8px">R$ 142M</div><div style="font:400 10px 'Sora';color:#6B7089">conversão abaixo do plano</div></div>
+        <div style="background:#12141F;border:1px solid #262A3D;border-radius:8px;padding:14px 16px"><div style="display:flex;align-items:center;gap:8px"><span style="width:9px;height:9px;border-radius:50%;background:#34D399"></span><span style="font:500 10px 'Sora';color:#9CA3B8;letter-spacing:.04em">CULTURA</span></div><div style="font:700 22px 'Sora';color:#fff;margin-top:8px">eNPS 61</div><div style="font:400 10px 'Sora';color:#6B7089">operação combinada</div></div>
+        <div style="background:#12141F;border:1px solid #262A3D;border-radius:8px;padding:14px 16px"><div style="display:flex;align-items:center;gap:8px"><span style="width:9px;height:9px;border-radius:50%;background:#34D399"></span><span style="font:500 10px 'Sora';color:#9CA3B8;letter-spacing:.04em">100 DIAS</span></div><div style="font:700 22px 'Sora';color:#fff;margin-top:8px">38/47</div><div style="font:400 10px 'Sora';color:#6B7089">milestones no prazo · 81%</div></div>
+        <div style="background:#12141F;border:1px solid #F59E0B55;border-radius:8px;padding:14px 16px"><div style="display:flex;align-items:center;gap:8px"><span style="width:9px;height:9px;border-radius:50%;background:#F59E0B"></span><span style="font:500 10px 'Sora';color:#9CA3B8;letter-spacing:.04em">RISCOS</span></div><div style="font:700 22px 'Sora';color:#fff;margin-top:8px">2 / 5</div><div style="font:400 10px 'Sora';color:#6B7089">riscos em atenção</div></div>
+      </div>
+      <!-- charts row -->
+      <div style="display:grid;grid-template-columns:1.4fr 1fr;gap:16px">
+        <div style="background:#12141F;border:1px solid #262A3D;border-radius:8px;padding:16px 18px">
+          <div style="display:flex;justify-content:space-between;align-items:baseline"><div style="font:600 13px 'Sora';color:#fff">Retenção de talentos-chave — realizado e projeção</div><div style="font:400 10px 'IBM Plex Mono',monospace;color:#6B7089">FORECAST 90 DIAS · IC 80%</div></div>
+          <div id="a-ret" style="width:100%;height:230px;margin-top:8px"></div>
+        </div>
+        <div style="background:#12141F;border:1px solid #262A3D;border-radius:8px;padding:16px 18px">
+          <div style="font:600 13px 'Sora';color:#fff">Pipeline de IA por estágio</div>
+          <div id="a-pipe" style="width:100%;height:230px;margin-top:8px"></div>
+        </div>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1.1fr;gap:16px">
+        <div style="background:#12141F;border:1px solid #262A3D;border-radius:8px;padding:16px 18px">
+          <div style="font:600 13px 'Sora';color:#fff">Receita por país — % da operação combinada</div>
+          <div id="a-pais" style="width:100%;height:190px;margin-top:8px"></div>
+        </div>
+        <div style="background:#12141F;border:1px solid #262A3D;border-radius:8px;padding:16px 18px;display:flex;flex-direction:column;gap:10px">
+          <div style="display:flex;justify-content:space-between;align-items:baseline"><div style="font:600 13px 'Sora';color:#fff">Análise preditiva — próximos 30 dias</div><div style="font:400 10px 'IBM Plex Mono',monospace;color:#6B7089">MODELO INTERNO</div></div>
+          <div style="display:flex;flex-direction:column;gap:8px">
+            <div style="display:flex;gap:12px;align-items:center;background:#0B0D14;border:1px solid #262A3D;border-radius:6px;padding:10px 12px"><span style="flex:none;font:700 13px 'IBM Plex Mono',monospace;color:#F59E0B">72%</span><span style="font:400 11.5px 'Sora';color:#C9CBDA;line-height:1.45">Probabilidade de perda de 2+ talentos-chave na Argentina em 30 dias. Ação: plano de retenção individual até 10/jul.</span></div>
+            <div style="display:flex;gap:12px;align-items:center;background:#0B0D14;border:1px solid #262A3D;border-radius:6px;padding:10px 12px"><span style="flex:none;font:700 13px 'IBM Plex Mono',monospace;color:#34D399">88%</span><span style="font:400 11.5px 'Sora';color:#C9CBDA;line-height:1.45">Probabilidade de fechar 3 pilotos de IA em clientes financeiros até 15/ago, mantido o ritmo atual.</span></div>
+            <div style="display:flex;gap:12px;align-items:center;background:#0B0D14;border:1px solid #262A3D;border-radius:6px;padding:10px 12px"><span style="flex:none;font:700 13px 'IBM Plex Mono',monospace;color:#F87171">41%</span><span style="font:400 11.5px 'Sora';color:#C9CBDA;line-height:1.45">Risco de atraso no milestone M-44 (unificação de contratos Chile). Dependência jurídica externa.</span></div>
+          </div>
+        </div>
+      </div>
+      <!-- oracle -->
+      <div style="display:flex;align-items:center;gap:12px;background:linear-gradient(90deg,#171226,#12141F);border:1px solid #3B2A66;border-radius:8px;padding:12px 16px">
+        <div style="flex:none;width:34px;height:34px;border-radius:8px;background:#7C3AED;display:flex;align-items:center;justify-content:center;font:700 13px 'IBM Plex Mono',monospace;color:#fff">SP</div>
+        <input style="flex:1;background:transparent;border:none;outline:none;font:400 13px 'Sora';color:#E8E8F0" placeholder="Consultar o Agente de IA Strategy Partners — dados internos, projeções e fontes externas" />
+        <div style="flex:none;font:400 10px 'IBM Plex Mono',monospace;color:#6B7089">DEEP SEARCH ATIVA</div>
+        <div style="flex:none;background:#7C3AED;color:#fff;border-radius:6px;padding:8px 18px;font:600 12px 'Sora';cursor:pointer">Consultar</div>
+      </div>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- ============ 1b BOARDROOM (light) ============ -->
+<div class="dv-opt" id="1b">
+<div class="dv-olabel"><a class="dv-oid" href="#1b">1b</a>Boardroom — claro, editorial, números grandes, para leitura e decisão</div>
+<div class="dv-card" style="width:1360px;background:#F6F6F9;color:#17151F;display:flex;flex-direction:column">
+  <div style="background:#17151F;overflow:hidden;white-space:nowrap;height:32px;display:flex;align-items:center">
+    <div style="display:inline-flex;animation:tick 45s linear infinite">
+      <span style="font:500 11px 'IBM Plex Mono',monospace;color:#B9B4CC;padding-left:24px">RETENÇÃO 94,2% ▲ &nbsp;·&nbsp; NPS 87 ▲ &nbsp;·&nbsp; PIPELINE IA R$ 142M &nbsp;·&nbsp; STIX.F 2,84 +1,4% &nbsp;·&nbsp; USD/BRL 5,21 &nbsp;·&nbsp; M-38 NO PRAZO &nbsp;·&nbsp; ATENÇÃO: RETENÇÃO AR &nbsp;·&nbsp; ACCENTURE HUB IA SP &nbsp;·&nbsp;</span>
+      <span style="font:500 11px 'IBM Plex Mono',monospace;color:#B9B4CC;padding-left:24px">RETENÇÃO 94,2% ▲ &nbsp;·&nbsp; NPS 87 ▲ &nbsp;·&nbsp; PIPELINE IA R$ 142M &nbsp;·&nbsp; STIX.F 2,84 +1,4% &nbsp;·&nbsp; USD/BRL 5,21 &nbsp;·&nbsp; M-38 NO PRAZO &nbsp;·&nbsp; ATENÇÃO: RETENÇÃO AR &nbsp;·&nbsp; ACCENTURE HUB IA SP &nbsp;·&nbsp;</span>
+    </div>
+  </div>
+  <div style="display:flex;min-height:740px">
+    <div style="flex:none;width:210px;background:#fff;border-right:1px solid #E4E2EC;padding:22px 0;display:flex;flex-direction:column">
+      <div style="padding:0 22px 20px">
+        <div style="font:800 15px 'Sora';color:#17151F">SEMANTIX</div>
+        <div style="font:500 9.5px 'IBM Plex Mono',monospace;color:#6D28D9;letter-spacing:.14em;margin-top:2px">COCKPIT DE GESTÃO</div>
+      </div>
+      <div style="display:flex;flex-direction:column">
+        <div style="padding:9px 22px;font:600 12px 'Sora';color:#6D28D9;background:#F3EFFC;border-right:2px solid #6D28D9">Visão Geral</div>
+        <div style="padding:9px 22px;font:400 12px 'Sora';color:#57536B">Talentos &amp; Retenção</div>
+        <div style="padding:9px 22px;font:400 12px 'Sora';color:#57536B">Clientes Legados &amp; NPS</div>
+        <div style="padding:9px 22px;font:400 12px 'Sora';color:#57536B">Pipeline de IA</div>
+        <div style="padding:9px 22px;font:400 12px 'Sora';color:#57536B">Plano 100 Dias</div>
+        <div style="padding:9px 22px;font:400 12px 'Sora';color:#57536B">Riscos</div>
+        <div style="padding:9px 22px;font:400 12px 'Sora';color:#57536B">Visão por País</div>
+        <div style="padding:9px 22px;font:400 12px 'Sora';color:#57536B">Narrativa Externa</div>
+        <div style="padding:9px 22px;font:400 12px 'Sora';color:#57536B">Sinais Fracos</div>
+      </div>
+      <div style="margin-top:auto;padding:16px 22px;border-top:1px solid #E4E2EC">
+        <div style="font:500 9px 'IBM Plex Mono',monospace;color:#8A86A0;letter-spacing:.1em">AGENTE DE IA</div>
+        <div style="font:600 11px 'Sora';color:#6D28D9;margin-top:3px">Strategy Partners</div>
+      </div>
+    </div>
+    <div style="flex:1;padding:26px 32px;display:flex;flex-direction:column;gap:22px;min-width:0">
+      <div style="display:flex;justify-content:space-between;align-items:flex-end;border-bottom:1px solid #E4E2EC;padding-bottom:16px">
+        <div>
+          <div style="font:400 11px 'IBM Plex Mono',monospace;color:#8A86A0;letter-spacing:.08em">INTEGRAÇÃO ATOS SOUTH AMERICA · DIA 64 DE 100</div>
+          <div style="font:700 26px 'Sora';color:#17151F;letter-spacing:-.02em;margin-top:4px">Visão Geral</div>
+        </div>
+        <div style="display:flex;gap:26px;text-align:right">
+          <div><div style="font:400 10px 'Sora';color:#8A86A0">Saúde da integração</div><div style="font:700 20px 'Sora';color:#059669">Estável</div></div>
+          <div><div style="font:400 10px 'Sora';color:#8A86A0">Pontos em atenção</div><div style="font:700 20px 'Sora';color:#D97706">2</div></div>
+          <div><div style="font:400 10px 'Sora';color:#8A86A0">Decisões pendentes</div><div style="font:700 20px 'Sora';color:#17151F">3</div></div>
+        </div>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:0;border:1px solid #E4E2EC;border-radius:10px;background:#fff;overflow:hidden">
+        <div style="padding:18px 22px;border-right:1px solid #E4E2EC"><div style="font:400 10.5px 'Sora';color:#8A86A0">Retenção-chave <span style="color:#B9B4CC">· Key retention</span></div><div style="font:700 34px 'Sora';color:#17151F;letter-spacing:-.02em;margin-top:6px">94,2%</div><div style="font:500 11px 'Sora';color:#059669;margin-top:2px">+2,2 p.p. acima da meta</div></div>
+        <div style="padding:18px 22px;border-right:1px solid #E4E2EC"><div style="font:400 10.5px 'Sora';color:#8A86A0">NPS base legada <span style="color:#B9B4CC">· Legacy NPS</span></div><div style="font:700 34px 'Sora';color:#17151F;letter-spacing:-.02em;margin-top:6px">87</div><div style="font:500 11px 'Sora';color:#059669;margin-top:2px">+3 vs baseline abril</div></div>
+        <div style="padding:18px 22px;border-right:1px solid #E4E2EC"><div style="font:400 10.5px 'Sora';color:#8A86A0">Base legada com IA ativa</div><div style="font:700 34px 'Sora';color:#17151F;letter-spacing:-.02em;margin-top:6px">18%</div><div style="font:500 11px 'Sora';color:#D97706;margin-top:2px">Plano: 22% em D-64</div></div>
+        <div style="padding:18px 22px"><div style="font:400 10.5px 'Sora';color:#8A86A0">Milestones no prazo</div><div style="font:700 34px 'Sora';color:#17151F;letter-spacing:-.02em;margin-top:6px">38<span style="font:500 20px 'Sora';color:#8A86A0">/47</span></div><div style="font:500 11px 'Sora';color:#57536B;margin-top:2px">81% de aderência</div></div>
+      </div>
+      <div style="display:grid;grid-template-columns:1.4fr 1fr;gap:18px">
+        <div style="background:#fff;border:1px solid #E4E2EC;border-radius:10px;padding:18px 20px">
+          <div style="display:flex;justify-content:space-between"><div style="font:600 13px 'Sora'">Retenção-chave — realizado e projeção 90 dias</div><div style="font:400 10px 'IBM Plex Mono',monospace;color:#8A86A0">IC 80%</div></div>
+          <div id="b-ret" style="width:100%;height:240px;margin-top:6px"></div>
+        </div>
+        <div style="background:#fff;border:1px solid #E4E2EC;border-radius:10px;padding:18px 20px">
+          <div style="font:600 13px 'Sora'">Receita por país</div>
+          <div id="b-pais" style="width:100%;height:240px;margin-top:6px"></div>
+        </div>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:18px">
+        <div style="background:#fff;border:1px solid #E4E2EC;border-radius:10px;padding:18px 20px">
+          <div style="font:600 13px 'Sora'">Pipeline de IA por estágio — R$ 142M</div>
+          <div id="b-pipe" style="width:100%;height:180px;margin-top:6px"></div>
+        </div>
+        <div style="background:#17151F;border-radius:10px;padding:18px 20px;color:#fff;display:flex;flex-direction:column;gap:10px">
+          <div style="display:flex;justify-content:space-between;align-items:baseline"><div style="font:600 13px 'Sora'">Preditivo — leitura da semana</div><div style="font:400 10px 'IBM Plex Mono',monospace;color:#8A86A0">30 DIAS</div></div>
+          <div style="font:400 12.5px 'Sora';color:#D5D2E2;line-height:1.55">Retenção Argentina é o único indicador com tendência de deterioração (72% de probabilidade de 2+ saídas). Pipeline de IA converte 4 p.p. abaixo do plano — concentrado no estágio de proposta. Demais indicadores dentro da banda esperada.</div>
+          <div style="display:flex;gap:8px;margin-top:auto">
+            <div style="flex:1;background:#262238;border-radius:6px;padding:8px 10px"><div style="font:400 9.5px 'Sora';color:#8A86A0">Ação nº1</div><div style="font:600 11px 'Sora';margin-top:2px">Retenção individual AR até 10/jul</div></div>
+            <div style="flex:1;background:#262238;border-radius:6px;padding:8px 10px"><div style="font:400 9.5px 'Sora';color:#8A86A0">Ação nº2</div><div style="font:600 11px 'Sora';margin-top:2px">Revisar pricing de propostas de IA</div></div>
+          </div>
+        </div>
+      </div>
+      <div style="display:flex;align-items:center;gap:12px;background:#fff;border:1px solid #D9CFF2;border-radius:10px;padding:12px 16px">
+        <div style="flex:none;width:34px;height:34px;border-radius:8px;background:#6D28D9;display:flex;align-items:center;justify-content:center;font:700 13px 'IBM Plex Mono',monospace;color:#fff">SP</div>
+        <input style="flex:1;background:transparent;border:none;outline:none;font:400 13px 'Sora';color:#17151F" placeholder="Consultar o Agente de IA Strategy Partners — dados internos, projeções e fontes externas" />
+        <div style="flex:none;background:#17151F;color:#fff;border-radius:6px;padding:8px 18px;font:600 12px 'Sora';cursor:pointer">Consultar</div>
+      </div>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- ============ 1c ORGANISMO VIVO ============ -->
+<div class="dv-opt" id="1c">
+<div class="dv-olabel"><a class="dv-oid" href="#1c">1c</a>Organismo Vivo — navy profundo, núcleo de saúde pulsante, radar de dimensões</div>
+<div class="dv-card" style="width:1360px;background:linear-gradient(160deg,#0D0B1E 0%,#141034 55%,#0D0B1E 100%);color:#E8E8F0;display:flex;flex-direction:column">
+  <div style="display:flex;min-height:780px">
+    <div style="flex:none;width:64px;background:rgba(255,255,255,.03);border-right:1px solid rgba(255,255,255,.07);padding:18px 0;display:flex;flex-direction:column;align-items:center;gap:6px">
+      <div style="width:34px;height:34px;border-radius:9px;background:#7C3AED;display:flex;align-items:center;justify-content:center;font:800 13px 'Sora';color:#fff;margin-bottom:14px">S</div>
+      <div style="width:38px;height:38px;border-radius:10px;background:rgba(124,58,237,.25);border:1px solid #7C3AED;display:flex;align-items:center;justify-content:center;font:600 10px 'IBM Plex Mono',monospace;color:#C4B5FD" title="Visão Geral">VG</div>
+      <div style="width:38px;height:38px;border-radius:10px;display:flex;align-items:center;justify-content:center;font:500 10px 'IBM Plex Mono',monospace;color:#6B7089">TA</div>
+      <div style="width:38px;height:38px;border-radius:10px;display:flex;align-items:center;justify-content:center;font:500 10px 'IBM Plex Mono',monospace;color:#6B7089">CL</div>
+      <div style="width:38px;height:38px;border-radius:10px;display:flex;align-items:center;justify-content:center;font:500 10px 'IBM Plex Mono',monospace;color:#6B7089">IA</div>
+      <div style="width:38px;height:38px;border-radius:10px;display:flex;align-items:center;justify-content:center;font:500 10px 'IBM Plex Mono',monospace;color:#6B7089">100</div>
+      <div style="width:38px;height:38px;border-radius:10px;display:flex;align-items:center;justify-content:center;font:500 10px 'IBM Plex Mono',monospace;color:#6B7089">RK</div>
+      <div style="width:38px;height:38px;border-radius:10px;display:flex;align-items:center;justify-content:center;font:500 10px 'IBM Plex Mono',monospace;color:#6B7089">GEO</div>
+      <div style="width:38px;height:38px;border-radius:10px;display:flex;align-items:center;justify-content:center;font:500 10px 'IBM Plex Mono',monospace;color:#6B7089">NX</div>
+      <div style="width:38px;height:38px;border-radius:10px;display:flex;align-items:center;justify-content:center;font:500 10px 'IBM Plex Mono',monospace;color:#6B7089">SF</div>
+    </div>
+    <div style="flex:1;padding:24px 30px;display:flex;flex-direction:column;gap:18px;min-width:0">
+      <div style="display:flex;justify-content:space-between;align-items:center">
+        <div>
+          <div style="font:700 20px 'Sora';color:#fff;letter-spacing:-.01em">Integração Atos — Organismo Vivo</div>
+          <div style="font:400 11px 'Sora';color:#7A7F9C;margin-top:2px">Live Integration Cockpit · D-64/100 · 03 Jul 2026</div>
+        </div>
+        <div style="display:flex;align-items:center;gap:12px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);border-radius:99px;padding:8px 8px 8px 18px">
+          <input style="width:420px;background:transparent;border:none;outline:none;font:400 12.5px 'Sora';color:#E8E8F0" placeholder="Agente Strategy Partners — pergunte sobre qualquer indicador ou fonte externa" />
+          <div style="flex:none;background:#7C3AED;color:#fff;border-radius:99px;padding:7px 16px;font:600 11.5px 'Sora';cursor:pointer">Consultar</div>
+        </div>
+      </div>
+      <!-- ticker inline -->
+      <div style="overflow:hidden;white-space:nowrap;border-top:1px solid rgba(255,255,255,.07);border-bottom:1px solid rgba(255,255,255,.07);height:30px;display:flex;align-items:center">
+        <div style="display:inline-flex;animation:tick 45s linear infinite">
+          <span style="font:500 10.5px 'IBM Plex Mono',monospace;color:#7A7F9C;padding-left:24px">RETENÇÃO 94,2% <span style="color:#34D399">▲</span> · NPS 87 <span style="color:#34D399">▲</span> · PIPELINE IA R$ 142M · STIX.F 2,84 <span style="color:#34D399">+1,4%</span> · USD/BRL 5,21 · M-38 NO PRAZO · <span style="color:#F59E0B">RETENÇÃO AR EM ATENÇÃO</span> · <span style="color:#F87171">ACCENTURE HUB IA SP</span> ·</span>
+          <span style="font:500 10.5px 'IBM Plex Mono',monospace;color:#7A7F9C;padding-left:24px">RETENÇÃO 94,2% <span style="color:#34D399">▲</span> · NPS 87 <span style="color:#34D399">▲</span> · PIPELINE IA R$ 142M · STIX.F 2,84 <span style="color:#34D399">+1,4%</span> · USD/BRL 5,21 · M-38 NO PRAZO · <span style="color:#F59E0B">RETENÇÃO AR EM ATENÇÃO</span> · <span style="color:#F87171">ACCENTURE HUB IA SP</span> ·</span>
+        </div>
+      </div>
+      <div style="display:grid;grid-template-columns:330px 1fr 1fr;gap:16px">
+        <!-- núcleo -->
+        <div style="background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);border-radius:14px;padding:22px;display:flex;flex-direction:column;align-items:center;gap:14px;backdrop-filter:blur(8px)">
+          <div style="font:500 10px 'IBM Plex Mono',monospace;color:#7A7F9C;letter-spacing:.14em;align-self:flex-start">SAÚDE DA INTEGRAÇÃO</div>
+          <div style="width:170px;height:170px;border-radius:50%;background:radial-gradient(circle at 38% 32%,#8B5CF6,#4C1D95 70%);display:flex;flex-direction:column;align-items:center;justify-content:center;animation:pulse 3s ease-out infinite;margin-top:6px">
+            <div style="font:800 44px 'Sora';color:#fff;letter-spacing:-.03em">82</div>
+            <div style="font:500 10px 'IBM Plex Mono',monospace;color:#DDD6FE;letter-spacing:.12em">ÍNDICE / 100</div>
+          </div>
+          <div style="display:flex;gap:14px;margin-top:4px">
+            <div style="display:flex;align-items:center;gap:6px"><span style="width:8px;height:8px;border-radius:50%;background:#34D399"></span><span style="font:400 10.5px 'Sora';color:#9CA3B8">4 estáveis</span></div>
+            <div style="display:flex;align-items:center;gap:6px"><span style="width:8px;height:8px;border-radius:50%;background:#F59E0B"></span><span style="font:400 10.5px 'Sora';color:#9CA3B8">2 em atenção</span></div>
+          </div>
+          <div style="width:100%;border-top:1px solid rgba(255,255,255,.08);padding-top:12px;font:400 11.5px 'Sora';color:#B0B3C7;line-height:1.5">Índice composto: talentos, clientes, pipeline de IA, cultura, prazo e riscos. Recalculado a cada ciclo de dados.</div>
+        </div>
+        <!-- radar -->
+        <div style="background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);border-radius:14px;padding:18px 20px;backdrop-filter:blur(8px)">
+          <div style="font:600 13px 'Sora';color:#fff">Dimensões do organismo</div>
+          <div id="c-radar" style="width:100%;height:260px;margin-top:4px"></div>
+        </div>
+        <!-- forecast -->
+        <div style="background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);border-radius:14px;padding:18px 20px;backdrop-filter:blur(8px)">
+          <div style="display:flex;justify-content:space-between"><div style="font:600 13px 'Sora';color:#fff">Índice de saúde — projeção</div><div style="font:400 10px 'IBM Plex Mono',monospace;color:#7A7F9C">IC 80%</div></div>
+          <div id="c-fc" style="width:100%;height:260px;margin-top:4px"></div>
+        </div>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px">
+        <div style="background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);border-radius:14px;padding:18px 20px">
+          <div style="font:600 13px 'Sora';color:#fff">Pipeline de IA — R$ 142M</div>
+          <div id="c-pipe" style="width:100%;height:170px;margin-top:4px"></div>
+        </div>
+        <div style="background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);border-radius:14px;padding:18px 20px">
+          <div style="font:600 13px 'Sora';color:#fff">Receita por país</div>
+          <div id="c-pais" style="width:100%;height:170px;margin-top:4px"></div>
+        </div>
+        <div style="background:rgba(124,58,237,.1);border:1px solid rgba(124,58,237,.4);border-radius:14px;padding:18px 20px;display:flex;flex-direction:column;gap:8px">
+          <div style="font:500 10px 'IBM Plex Mono',monospace;color:#C4B5FD;letter-spacing:.12em">SINAL PREDITIVO PRIORITÁRIO</div>
+          <div style="font:600 15px 'Sora';color:#fff;line-height:1.4">72% de probabilidade de 2+ saídas de talentos-chave na Argentina em 30 dias.</div>
+          <div style="font:400 11.5px 'Sora';color:#B0B3C7;line-height:1.5">Base: variação de eNPS local, dados de mercado e histórico pós-M&amp;A. Ação recomendada: plano de retenção individual até 10/jul.</div>
+          <div style="margin-top:auto;align-self:flex-start;background:#7C3AED;color:#fff;border-radius:6px;padding:7px 14px;font:600 11px 'Sora';cursor:pointer">Abrir análise completa</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</div>
+
+</div>
+<p class="dv-next">Próximos passos: "seguir com <a class="dv-oid" href="#1a">1a</a>" · "usar <a class="dv-oid" href="#1b">1b</a> mas com o núcleo pulsante de <a class="dv-oid" href="#1c">1c</a>" · "novas direções"</p>
+</section>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  componentDidMount() { this.boot(); }
+  componentWillUnmount() { clearTimeout(this.t); (this.charts || []).forEach(c => c.dispose()); }
+  boot() {
+    if (!window.echarts) { this.t = setTimeout(() => this.boot(), 200); return; }
+    this.charts = [];
+    const E = window.echarts;
+    const mk = (id, opt) => {
+      const el = document.getElementById(id);
+      if (!el) return;
+      const c = E.init(el, null, { renderer: 'svg' });
+      c.setOption(opt);
+      this.charts.push(c);
+    };
+
+    const months = ['Mai', 'Jun', 'Jul', 'Ago', 'Set', 'Out'];
+    const real = [96.8, 95.1, 94.2, null, null, null];
+    const fcst = [null, null, 94.2, 93.6, 93.1, 92.8];
+    const lo   = [null, null, 94.2, 92.4, 91.3, 90.6];
+    const hi   = [null, null, 94.2, 94.8, 94.9, 95.0];
+
+    const retOpt = (dark) => ({
+      grid: { left: 40, right: 14, top: 18, bottom: 26 },
+      xAxis: { type: 'category', data: months, boundaryGap: false, axisLine: { lineStyle: { color: dark ? '#262A3D' : '#E4E2EC' } }, axisLabel: { color: dark ? '#6B7089' : '#8A86A0', fontSize: 10, fontFamily: 'IBM Plex Mono' } },
+      yAxis: { type: 'value', min: 88, max: 98, splitLine: { lineStyle: { color: dark ? '#1C1F2E' : '#EFEDF5' } }, axisLabel: { color: dark ? '#6B7089' : '#8A86A0', fontSize: 10, fontFamily: 'IBM Plex Mono', formatter: '{value}%' } },
+      series: [
+        { type: 'line', data: lo, lineStyle: { opacity: 0 }, stack: 'band', symbol: 'none', silent: true },
+        { type: 'line', data: hi.map((v, i) => v === null ? null : v - lo[i]), lineStyle: { opacity: 0 }, areaStyle: { color: dark ? 'rgba(124,58,237,.16)' : 'rgba(109,40,217,.10)' }, stack: 'band', symbol: 'none', silent: true },
+        { type: 'line', data: real, lineStyle: { color: '#7C3AED', width: 2.5 }, itemStyle: { color: '#7C3AED' }, symbolSize: 6 },
+        { type: 'line', data: fcst, lineStyle: { color: '#7C3AED', width: 2, type: 'dashed' }, itemStyle: { color: '#7C3AED' }, symbolSize: 4 },
+        { type: 'line', data: [92, 92, 92, 92, 92, 92], lineStyle: { color: '#F59E0B', width: 1.5, type: 'dotted' }, symbol: 'none', silent: true }
+      ]
+    });
+
+    const pipeStages = ['Prospecção', 'Proposta', 'Piloto', 'Contrato'];
+    const pipeVals = [68, 42, 21, 11];
+    const pipeOpt = (dark) => ({
+      grid: { left: 78, right: 44, top: 10, bottom: 22 },
+      xAxis: { type: 'value', splitLine: { lineStyle: { color: dark ? '#1C1F2E' : '#EFEDF5' } }, axisLabel: { color: dark ? '#6B7089' : '#8A86A0', fontSize: 10, fontFamily: 'IBM Plex Mono' } },
+      yAxis: { type: 'category', data: pipeStages.slice().reverse(), axisLine: { show: false }, axisTick: { show: false }, axisLabel: { color: dark ? '#9CA3B8' : '#57536B', fontSize: 11, fontFamily: 'Sora' } },
+      series: [{ type: 'bar', data: pipeVals.slice().reverse(), barWidth: 16, itemStyle: { color: '#7C3AED', borderRadius: [0, 4, 4, 0] }, label: { show: true, position: 'right', color: dark ? '#C4B5FD' : '#6D28D9', fontSize: 10, fontFamily: 'IBM Plex Mono', formatter: 'R${c}M' } }]
+    });
+
+    const paisOpt = (dark) => ({
+      grid: { left: 34, right: 14, top: 22, bottom: 24 },
+      xAxis: { type: 'category', data: ['BR', 'AR', 'CL', 'CO', 'PE', 'UY'], axisLine: { lineStyle: { color: dark ? '#262A3D' : '#E4E2EC' } }, axisLabel: { color: dark ? '#6B7089' : '#8A86A0', fontSize: 10, fontFamily: 'IBM Plex Mono' } },
+      yAxis: { type: 'value', splitLine: { lineStyle: { color: dark ? '#1C1F2E' : '#EFEDF5' } }, axisLabel: { color: dark ? '#6B7089' : '#8A86A0', fontSize: 10, fontFamily: 'IBM Plex Mono', formatter: '{value}%' } },
+      series: [{ type: 'bar', data: [61, 12, 9, 8, 6, 4], barWidth: 22, itemStyle: { color: (p) => p.dataIndex === 0 ? '#7C3AED' : '#4B5563', borderRadius: [4, 4, 0, 0] }, label: { show: true, position: 'top', color: dark ? '#9CA3B8' : '#57536B', fontSize: 10, fontFamily: 'IBM Plex Mono', formatter: '{c}%' } }]
+    });
+
+    mk('a-ret', retOpt(true));
+    mk('a-pipe', pipeOpt(true));
+    mk('a-pais', paisOpt(true));
+    mk('b-ret', retOpt(false));
+    mk('b-pipe', pipeOpt(false));
+    mk('b-pais', paisOpt(false));
+    mk('c-pipe', pipeOpt(true));
+    mk('c-pais', paisOpt(true));
+
+    mk('c-radar', {
+      radar: {
+        indicator: [
+          { name: 'Talentos', max: 100 }, { name: 'Clientes', max: 100 }, { name: 'Pipeline IA', max: 100 },
+          { name: 'Cultura', max: 100 }, { name: 'Prazo', max: 100 }, { name: 'Riscos', max: 100 }
+        ],
+        radius: 88, splitNumber: 4,
+        axisName: { color: '#9CA3B8', fontSize: 10, fontFamily: 'Sora' },
+        splitLine: { lineStyle: { color: 'rgba(255,255,255,.08)' } },
+        splitArea: { show: false },
+        axisLine: { lineStyle: { color: 'rgba(255,255,255,.1)' } }
+      },
+      series: [{
+        type: 'radar',
+        data: [
+          { value: [88, 90, 64, 78, 81, 70], areaStyle: { color: 'rgba(124,58,237,.3)' }, lineStyle: { color: '#8B5CF6', width: 2 }, itemStyle: { color: '#8B5CF6' }, name: 'Atual' },
+          { value: [92, 88, 80, 82, 90, 85], lineStyle: { color: '#22D3EE', width: 1.5, type: 'dashed' }, itemStyle: { color: '#22D3EE' }, symbolSize: 3, name: 'Meta D-100' }
+        ]
+      }]
+    });
+
+    const wk = ['S1', 'S2', 'S3', 'S4', 'S5', 'S6', 'S7', 'S8', 'S9', 'S10', 'S11', 'S12'];
+    const hReal = [74, 76, 75, 78, 79, 81, 80, 82, 82, null, null, null];
+    const hFc   = [null, null, null, null, null, null, null, null, 82, 83, 84, 85];
+    const hLo   = [null, null, null, null, null, null, null, null, 82, 80, 79, 78];
+    const hHi   = [null, null, null, null, null, null, null, null, 82, 86, 88, 90];
+    mk('c-fc', {
+      grid: { left: 34, right: 12, top: 16, bottom: 24 },
+      xAxis: { type: 'category', data: wk, boundaryGap: false, axisLine: { lineStyle: { color: 'rgba(255,255,255,.12)' } }, axisLabel: { color: '#7A7F9C', fontSize: 9, fontFamily: 'IBM Plex Mono' } },
+      yAxis: { type: 'value', min: 60, max: 100, splitLine: { lineStyle: { color: 'rgba(255,255,255,.06)' } }, axisLabel: { color: '#7A7F9C', fontSize: 10, fontFamily: 'IBM Plex Mono' } },
+      series: [
+        { type: 'line', data: hLo, lineStyle: { opacity: 0 }, stack: 'hband', symbol: 'none', silent: true },
+        { type: 'line', data: hHi.map((v, i) => v === null ? null : v - hLo[i]), lineStyle: { opacity: 0 }, areaStyle: { color: 'rgba(34,211,238,.14)' }, stack: 'hband', symbol: 'none', silent: true },
+        { type: 'line', data: hReal, lineStyle: { color: '#22D3EE', width: 2.5 }, itemStyle: { color: '#22D3EE' }, symbolSize: 5, areaStyle: { color: 'rgba(34,211,238,.08)' } },
+        { type: 'line', data: hFc, lineStyle: { color: '#22D3EE', width: 2, type: 'dashed' }, itemStyle: { color: '#22D3EE' }, symbolSize: 4 }
+      ]
+    });
+  }
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>
